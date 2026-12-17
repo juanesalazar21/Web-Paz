@@ -1,7 +1,10 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import { useInView, useReducedMotion } from 'framer-motion';
+import { ArrowUpRight } from 'lucide-react';
 import Reveal from '../ui/Reveal';
+import SgsSeal from '../certificacion/SgsSeal';
+import { SGS_DIRECTORY_URL, SGS_STANDARD } from '@/constants/certificacion';
 
 const format = (n: number) => n.toLocaleString('es-CO');
 
@@ -72,10 +75,29 @@ export default function MetricsSection() {
                     ))}
                 </dl>
 
-                {/* Acento inferior */}
-                <div className="mt-16 flex justify-center" aria-hidden>
-                    <div className="h-1 w-32 rounded-full bg-gradient-to-r from-transparent via-[#D4741C] to-transparent" />
-                </div>
+                {/* Certificación ISO 9001: el sello a color va sobre su placa blanca (manual SGS) */}
+                <Reveal className="mx-auto mt-16 flex max-w-3xl flex-col items-center gap-6 text-center sm:flex-row sm:gap-8 sm:text-left md:mt-20">
+                    <div className="shrink-0 rounded-xl bg-white p-3 shadow-lg shadow-black/20">
+                        <SgsSeal width={96} />
+                    </div>
+                    <div>
+                        <p className="mb-2 text-sm font-semibold uppercase tracking-[0.18em] text-[#D4741C]">
+                            Calidad certificada
+                        </p>
+                        <p className="font-poppins text-xl font-medium leading-snug text-white md:text-2xl">
+                            Nuestro Sistema de Gestión de Calidad está certificado bajo la norma {SGS_STANDARD} por SGS.
+                        </p>
+                        <a
+                            href={SGS_DIRECTORY_URL}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-white/70 underline-offset-4 transition-colors duration-150 hover:text-white hover:underline"
+                        >
+                            Verificar en el directorio de SGS
+                            <ArrowUpRight className="h-4 w-4" aria-hidden />
+                        </a>
+                    </div>
+                </Reveal>
             </div>
         </section>
     );

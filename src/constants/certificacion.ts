@@ -12,10 +12,10 @@
  * - Antes de publicar, SGS debe aprobar por escrito el ejemplo de uso.
  */
 
-// TODO: reemplazar por el número real que aparece en el certificado emitido por SGS.
-export const SGS_CERTIFICATE_NUMBER = "CO XX/XXXXX";
+// Número del certificado emitido por SGS.
+export const SGS_CERTIFICATE_NUMBER = "CO26/00000017";
 
-export const SGS_STANDARD = "ISO 9001";
+export const SGS_STANDARD = "ISO 9001:2015";
 
 export const SGS_DIRECTORY_URL =
   "https://www.sgs.com/en/certified-clients-and-products/certified-client-directory";

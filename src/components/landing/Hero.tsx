@@ -32,7 +32,7 @@ export default function Hero() {
           </h1>
           <p className="max-w-2xl text-base md:text-xl font-open text-white/85 mb-8 md:mb-10">
             Distribución mayorista de productos farmacéuticos, médicos y hospitalarios para
-            entidades de salud y droguerías, con un sistema de gestión certificado ISO 9001.
+            entidades de salud y droguerías, con un sistema de gestión de calidad certificado ISO 9001:2015.
           </p>
           <div className="flex flex-col sm:flex-row gap-3 md:gap-4">
             <Link
