@@ -156,7 +156,7 @@ const QualityPolicy = () => {
           {qualityPillars.map((pillar, index) => (
             <motion.div
               key={index}
-              className="bg-white/90 backdrop-blur-sm rounded-xl p-6 shadow-lg border border-white/20 hover:bg-white transition-all duration-300 hover:scale-105"
+              className="bg-white/90 rounded-xl p-6 shadow-lg border border-white/20"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: isInView ? 1 : 0, y: isInView ? 0 : 20 }}
               transition={{ delay: 0.7 + index * 0.1, duration: 0.5 }}

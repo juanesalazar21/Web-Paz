@@ -48,21 +48,13 @@ export default function CorporateValuesBento() {
                 <div className="absolute bottom-10 right-10 w-96 h-96 bg-[#C6441C] rounded-full blur-3xl animate-pulse" style={{ animationDelay: '1.5s' }} />
             </div>
 
-            {/* Grid pattern */}
-            <div className="absolute inset-0 opacity-5" style={{
-                backgroundImage: `linear-gradient(#D4741C 1px, transparent 1px), linear-gradient(90deg, #D4741C 1px, transparent 1px)`,
-                backgroundSize: '40px 40px'
-            }} />
-
             <div className="relative max-w-7xl mx-auto px-4 md:px-8">
                 {/* Header */}
                 <div className="text-center mb-16 space-y-4">
-                    <div className="inline-block rounded-full bg-[#D4741C]/20 px-4 py-2 mb-6 border border-[#D4741C]/30">
-                        <span className="text-sm font-semibold text-[#D4741C] uppercase tracking-wider">
-                            Nuestros Valores
-                        </span>
-                    </div>
-                    <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white max-w-4xl mx-auto leading-tight">
+                    <p className="text-sm font-semibold text-[#D4741C] uppercase tracking-[0.18em]">
+                        Nuestros Valores
+                    </p>
+                    <h2 className="font-poppins text-3xl md:text-5xl font-semibold tracking-tight text-white max-w-4xl mx-auto leading-tight">
                         Valores Corporativos
                     </h2>
                     <p className="text-lg md:text-xl text-white/80 max-w-2xl mx-auto leading-relaxed">
@@ -85,7 +77,7 @@ export default function CorporateValuesBento() {
 
                         <div className="relative z-10 p-8 md:p-12 h-full flex flex-col justify-between">
                             <div>
-                                <div className="inline-flex items-center justify-center w-20 h-20 rounded-2xl bg-[#D4741C]/20 border border-[#D4741C]/30 text-[#D4741C] mb-6 group-hover:scale-110 transition-transform duration-300">
+                                <div className="inline-flex items-center justify-center w-20 h-20 rounded-2xl bg-[#D4741C]/20 border border-[#D4741C]/30 text-[#D4741C] mb-6 transition-transform duration-300">
                                     {values[0].icon}
                                 </div>
                                 <h3 className="text-4xl md:text-5xl font-bold text-white mb-6">
@@ -104,7 +96,7 @@ export default function CorporateValuesBento() {
 
                         <div className="relative z-10 p-8 h-full flex flex-col">
                             <div className="flex items-center gap-4 mb-6">
-                                <div className="inline-flex items-center justify-center w-16 h-16 rounded-xl bg-gradient-to-br from-[#D4741C] to-[#C6441C] text-white shadow-lg group-hover:scale-110 transition-transform duration-300">
+                                <div className="inline-flex items-center justify-center w-16 h-16 rounded-xl bg-gradient-to-br from-[#D4741C] to-[#C6441C] text-white shadow-lg transition-transform duration-300">
                                     {values[1].icon}
                                 </div>
                                 <h3 className="text-2xl md:text-3xl font-bold text-white">
@@ -121,7 +113,7 @@ export default function CorporateValuesBento() {
                     <div className="group relative rounded-3xl overflow-hidden bg-gradient-to-br from-white/10 to-white/5 backdrop-blur-sm border-l-4 border-[#D4741C] hover:shadow-2xl hover:shadow-[#C6441C]/20 transition-all duration-500">
                         <div className="p-8 h-full flex flex-col">
                             <div className="mb-6">
-                                <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-[#D4741C]/20 border border-[#D4741C]/30 text-[#D4741C] group-hover:scale-110 transition-transform duration-300">
+                                <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-[#D4741C]/20 border border-[#D4741C]/30 text-[#D4741C] transition-transform duration-300">
                                     {values[2].icon}
                                 </div>
                             </div>
@@ -146,7 +138,7 @@ export default function CorporateValuesBento() {
                         </div>
 
                         <div className="relative z-10 p-8 md:p-10 flex flex-col md:flex-row items-start md:items-center gap-6">
-                            <div className="flex-shrink-0 inline-flex items-center justify-center w-20 h-20 rounded-2xl bg-gradient-to-br from-[#D4741C] to-[#C6441C] text-white shadow-xl group-hover:scale-110 transition-transform duration-300">
+                            <div className="flex-shrink-0 inline-flex items-center justify-center w-20 h-20 rounded-2xl bg-gradient-to-br from-[#D4741C] to-[#C6441C] text-white shadow-xl transition-transform duration-300">
                                 {values[3].icon}
                             </div>
                             <div className="flex-1">
@@ -165,10 +157,10 @@ export default function CorporateValuesBento() {
                         <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-bl from-[#D4741C]/20 to-transparent rounded-bl-full" />
 
                         <div className="relative z-10 p-8 h-full flex flex-col">
-                            <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-gradient-to-br from-[#D4741C] to-[#C6441C] text-white shadow-lg mb-6 group-hover:scale-110 group-hover:rotate-12 transition-all duration-300">
+                            <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-gradient-to-br from-[#D4741C] to-[#C6441C] text-white shadow-lg mb-6 transition-all duration-300">
                                 {values[4].icon}
                             </div>
-                            <h3 className="text-2xl md:text-3xl font-bold bg-gradient-to-r from-white to-[#D4741C] bg-clip-text text-transparent mb-4">
+                            <h3 className="text-2xl md:text-3xl font-bold text-white mb-4">
                                 {values[4].title}
                             </h3>
                             <p className="text-white/90 leading-relaxed">
@@ -182,7 +174,7 @@ export default function CorporateValuesBento() {
                         <div className="absolute inset-0 bg-gradient-to-tr from-[#561A16]/20 via-transparent to-[#D4741C]/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
 
                         <div className="relative z-10 p-8 md:p-10 flex items-start gap-6">
-                            <div className="flex-shrink-0 inline-flex items-center justify-center w-20 h-20 rounded-2xl bg-[#D4741C]/20 border-2 border-[#D4741C]/40 text-[#D4741C] group-hover:scale-110 transition-transform duration-300">
+                            <div className="flex-shrink-0 inline-flex items-center justify-center w-20 h-20 rounded-2xl bg-[#D4741C]/20 border-2 border-[#D4741C]/40 text-[#D4741C] transition-transform duration-300">
                                 {values[5].icon}
                             </div>
                             <div className="flex-1">

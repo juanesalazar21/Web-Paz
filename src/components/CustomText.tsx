@@ -1,25 +1,14 @@
-import { motion } from "framer-motion";
-import { textVariant2, textContainer } from "../utils/utils"; // Asegúrate de tener estos imports
-
-// Definir las propiedades del componente
 interface TypingTextProps {
   title: string;
-  textStyles?: string; // `textStyles` es opcional
+  textStyles?: string;
 }
 
-const TypingText: React.FC<TypingTextProps> = ({ title, textStyles = "" }) => {
-  return (
-    <motion.p
-      variants={textContainer}
-      className={` text-[16px] font-poppins text-secondary-white ${textStyles}`}
-    >
-      {Array.from(title).map((letter, index) => (
-        <motion.span variants={textVariant2} key={index}>
-          {letter === " " ? "\u00A0" : letter}
-        </motion.span>
-      ))}
-    </motion.p>
-  );
-};
+/**
+ * Texto de título en línea. Antes animaba letra por letra (efecto "tecleo");
+ * ahora es estático para que se lea de inmediato y pueda ir dentro de un h2/h3.
+ */
+const TypingText: React.FC<TypingTextProps> = ({ title, textStyles = "" }) => (
+  <span className={`font-poppins ${textStyles}`}>{title.replace(/^\|\s*/, "")}</span>
+);
 
 export default TypingText;
