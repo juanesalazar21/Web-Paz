@@ -25,8 +25,9 @@ interface SgsSealProps {
 export default function SgsSeal({ width = 96, linked = true, className }: SgsSealProps) {
   const w = Math.max(width, SGS_SEAL_MIN_WIDTH);
   const h = Math.round(w / SGS_SEAL_RATIO);
-  // Número proporcional al sello (~10 %), con mínimo de 9 px para que se lea con claridad.
-  const fontSize = Math.max(9, Math.round(w * 0.1 * 10) / 10);
+  // Número siempre al 10 % del ancho del sello: ocupa ~3/4 del ancho, como en el
+  // arte de SGS. Para que se lea bien, usar el sello a 96 px o más.
+  const fontSize = Math.round(w * 0.1 * 10) / 10;
 
   const seal = (
     <figure

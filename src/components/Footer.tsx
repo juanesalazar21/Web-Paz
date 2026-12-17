@@ -77,7 +77,7 @@ const Footer = () => {
         <div className="flex flex-col items-center gap-6 md:flex-row md:justify-between md:pr-24">
           {/* Sello SGS: versión a color sobre fondo blanco (manual SGS MK-P-01) */}
           <div className="flex items-center gap-4 rounded-xl bg-white py-3 pl-3 pr-5 shadow-sm ring-1 ring-[#561A16]/10">
-            <SgsSeal width={64} />
+            <SgsSeal width={96} />
             <p className="max-w-[11rem] text-xs leading-snug text-[#561A16]">
               <span className="block font-semibold">Sistema de Gestión de Calidad</span>
               Certificado {SGS_STANDARD} por SGS
