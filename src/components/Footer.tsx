@@ -1,6 +1,8 @@
 'use client';
 import { MapPin, Phone, Clock } from 'lucide-react';
 import Image from 'next/image';
+import SgsSeal from './certificacion/SgsSeal';
+import { SGS_STANDARD } from '@/constants/certificacion';
 
 const Footer = () => {
   return (
@@ -70,9 +72,21 @@ const Footer = () => {
         {/* Línea divisoria horizontal */}
         <hr className="border-white/50 mb-6" />
 
-        {/* Copyright en la parte inferior */}
-        <div className="text-xs md:text-sm text-white/90 text-center">
-          Copyright © 2025 J&MSolutions. All rights reserved.
+        {/* Certificación + copyright */}
+        {/* pr-24: deja libre la esquina del botón flotante */}
+        <div className="flex flex-col items-center gap-6 md:flex-row md:justify-between md:pr-24">
+          {/* Sello SGS: versión a color sobre fondo blanco (manual SGS MK-P-01) */}
+          <div className="flex items-center gap-4 rounded-xl bg-white py-3 pl-3 pr-5 shadow-sm ring-1 ring-[#561A16]/10">
+            <SgsSeal width={64} />
+            <p className="max-w-[11rem] text-xs leading-snug text-[#561A16]">
+              <span className="block font-semibold">Sistema de Gestión de Calidad</span>
+              Certificado {SGS_STANDARD} por SGS
+            </p>
+          </div>
+
+          <div className="text-xs md:text-sm text-white/90 text-center md:text-right">
+            Copyright © 2025 J&MSolutions. All rights reserved.
+          </div>
         </div>
       </div>
     </footer>

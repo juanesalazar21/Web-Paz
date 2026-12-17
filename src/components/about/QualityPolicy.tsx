@@ -2,6 +2,8 @@
 import { motion } from 'framer-motion';
 import { useEffect, useState } from 'react';
 import { Award, CheckCircle, Shield, Target } from 'lucide-react';
+import SgsSeal from '../certificacion/SgsSeal';
+import { SGS_STANDARD } from '@/constants/certificacion';
 
 const QualityPolicy = () => {
   const [isInView, setIsInView] = useState(false);
@@ -82,7 +84,7 @@ const QualityPolicy = () => {
 
         {/* Main Content Card */}
         <motion.div
-          className="bg-white/95 backdrop-blur-sm rounded-2xl shadow-2xl p-8 sm:p-12 mb-10"
+          className="bg-white rounded-2xl shadow-2xl p-8 sm:p-12 mb-10"
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: isInView ? 1 : 0, scale: isInView ? 1 : 0.95 }}
           transition={{ delay: 0.2, duration: 0.6 }}
@@ -124,6 +126,29 @@ const QualityPolicy = () => {
               de la empresa y del entorno.
             </motion.p>
           </div>
+
+          {/* Valor destacado: certificación ISO 9001 (sello SGS a color sobre blanco) */}
+          <motion.div
+            className="mt-10 flex flex-col items-center gap-6 border-t border-[#561A16]/10 pt-10 sm:flex-row sm:items-center sm:gap-10"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: isInView ? 1 : 0 }}
+            transition={{ delay: 0.7, duration: 0.5 }}
+          >
+            <SgsSeal width={128} className="shrink-0" />
+            <div className="text-center sm:text-left">
+              <p className="mb-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#C6441C]">
+                Valor destacado
+              </p>
+              <h4 className="text-xl sm:text-2xl font-bold text-[#561A16]">
+                Certificados en {SGS_STANDARD} por SGS
+              </h4>
+              <p className="mt-2 text-[#561A16]/75 leading-relaxed">
+                Nuestro Sistema de Gestión de Calidad cumple los requisitos de la norma {SGS_STANDARD},
+                auditado y certificado por SGS, organismo líder mundial en inspección, verificación
+                y certificación.
+              </p>
+            </div>
+          </motion.div>
         </motion.div>
 
         {/* Quality Pillars Grid */}

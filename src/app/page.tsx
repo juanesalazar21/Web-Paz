@@ -1,4 +1,5 @@
 import About from "@/components/landing/About";
+import CertificationSection from "@/components/landing/CertificationSection";
 import HealthTestimonials from "@/components/landing/HealthTestimonial";
 import Hero from "@/components/landing/Hero";
 import MetricsSection from "@/components/landing/MetricSection";
@@ -21,6 +22,7 @@ export default function Home() {
         <WobbleCardDemo />
       </div>
       <MetricsSection />
+      <CertificationSection />
       <SliderProd productos={productos} titulo="Nuestros Productos" />
       <HealthTestimonials />
       <PharmaCTA />
