@@ -1,9 +1,10 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import SgsSeal from "../certificacion/SgsSeal";
 
 export default function Hero() {
   return (
-    <div className="relative w-full h-[600px] md:h-[750px] overflow-hidden">
+    <div className="relative w-full h-[700px] md:h-[750px] overflow-hidden">
       {/* Fondo: imagen normal en móvil; parallax nativo (bg-fixed) solo en escritorio */}
       <div className="absolute inset-0 z-0 pointer-events-none">
         <img
@@ -50,6 +51,15 @@ export default function Hero() {
             >
               Contactar a un especialista
             </a>
+          </div>
+
+          {/* Sello SGS en blanco (una sola tinta, fondo transparente) sobre la foto */}
+          <div className="mt-8 flex items-center gap-4 md:mt-10">
+            <SgsSeal width={80} variant="white" className="shrink-0" />
+            <p className="max-w-[13rem] text-xs leading-snug text-white/80 md:text-sm">
+              <span className="block font-semibold text-white">Sistema de Gestión de Calidad</span>
+              Certificado ISO 9001:2015 por SGS
+            </p>
           </div>
         </div>
       </div>

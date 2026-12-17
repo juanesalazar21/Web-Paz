@@ -14,6 +14,12 @@ interface SgsSealProps {
   width?: number;
   /** Enlaza el sello al directorio de clientes certificados de SGS. */
   linked?: boolean;
+  /**
+   * "color": policromía sobre fondo blanco (uso por defecto).
+   * "white": versión a una sola tinta en blanco, fondo transparente, para fondos de
+   * color o fotografía (manual SGS, apéndice 3). El número va en el mismo blanco.
+   */
+  variant?: "color" | "white";
   className?: string;
 }
 
@@ -22,7 +28,8 @@ interface SgsSealProps {
  * versión a color sobre fondo blanco, sin alteraciones y con el número de
  * certificado debajo en Arial negro alineado a la izquierda.
  */
-export default function SgsSeal({ width = 96, linked = true, className }: SgsSealProps) {
+export default function SgsSeal({ width = 96, linked = true, variant = "color", className }: SgsSealProps) {
+  const isWhite = variant === "white";
   const w = Math.max(width, SGS_SEAL_MIN_WIDTH);
   const h = Math.round(w / SGS_SEAL_RATIO);
   // Número siempre al 10 % del ancho del sello: ocupa ~3/4 del ancho, como en el
@@ -31,11 +38,11 @@ export default function SgsSeal({ width = 96, linked = true, className }: SgsSea
 
   const seal = (
     <figure
-      className={cn("inline-flex flex-col items-start bg-white", className)}
+      className={cn("inline-flex flex-col items-start", isWhite ? "bg-transparent" : "bg-white", className)}
       style={{ width: w }}
     >
       <Image
-        src={SGS_SEAL_SRC.color}
+        src={isWhite ? SGS_SEAL_SRC.white : SGS_SEAL_SRC.color}
         alt={`Sello de certificación SGS ${SGS_STANDARD}`}
         width={w}
         height={h}
@@ -45,7 +52,7 @@ export default function SgsSeal({ width = 96, linked = true, className }: SgsSea
         style={{ width: w, height: h }}
       />
       <figcaption
-        className="mt-[0.35em] text-left leading-none text-black"
+        className={cn("mt-[0.35em] text-left leading-none", isWhite ? "text-white" : "text-black")}
         style={{ fontFamily: "Arial, Helvetica, sans-serif", fontSize }}
       >
         {SGS_CERTIFICATE_NUMBER}
