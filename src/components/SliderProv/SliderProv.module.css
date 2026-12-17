@@ -32,4 +32,12 @@
   .marquee-item:hover {
     transform: scale(1.05); /* Aumenta el tamaño del logo en hover */
   }
-  
+
+  /* Respect reduced-motion preferences */
+  @media (prefers-reduced-motion: reduce) {
+    .marquee-container,
+    .marquee-container * {
+      animation: none !important;
+      transition: none !important;
+    }
+  }

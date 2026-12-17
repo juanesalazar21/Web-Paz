@@ -1,231 +1,143 @@
 'use client';
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Menu, X } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { motion, AnimatePresence, type Variants } from 'framer-motion';
+import { EASE_OUT } from './ui/Reveal';
+
+const NAV_LINKS = [
+  { href: '/', label: 'Inicio' },
+  { href: '/about', label: 'Sobre Nosotros' },
+  { href: '/products', label: 'Productos' },
+  { href: '/services', label: 'Servicios' },
+  { href: '/PQRS', label: 'PQRS' },
+  { href: '/etic', label: 'Línea Ética' },
+  { href: '/trabaja-con-nosotros', label: 'Trabaja con Nosotros' },
+];
+
+const isActive = (pathname: string, href: string) =>
+  href === '/' ? pathname === '/' : pathname.startsWith(href);
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [isVisible, setIsVisible] = useState(true);
-  const [lastScrollY, setLastScrollY] = useState(0);
+  const lastScrollY = useRef(0);
+  const pathname = usePathname();
 
-  const toggleMenu = () => {
-    setIsOpen(!isOpen);
-  };
-
-  // Control de visibilidad basado en scroll
+  // Oculta la barra al bajar y la muestra al subir (solo cambia estado si cambia la dirección)
   useEffect(() => {
     const controlNavbar = () => {
-      const currentScrollY = window.scrollY;
-
-      // Si estamos al principio de la página, siempre mostramos la navbar
-      if (currentScrollY < 100) {
-        setIsVisible(true);
-        setLastScrollY(currentScrollY);
-        return;
-      }
-
-      // Si estamos scrolleando hacia abajo, ocultamos la navbar
-      if (currentScrollY > lastScrollY) {
-        setIsVisible(false);
-      }
-      // Si estamos scrolleando hacia arriba, mostramos la navbar
-      else {
-        setIsVisible(true);
-      }
-
-      setLastScrollY(currentScrollY);
+      const y = window.scrollY;
+      const next = y < 100 || y < lastScrollY.current;
+      setIsVisible((prev) => (prev === next ? prev : next));
+      lastScrollY.current = y;
     };
+    window.addEventListener('scroll', controlNavbar, { passive: true });
+    return () => window.removeEventListener('scroll', controlNavbar);
+  }, []);
 
-    window.addEventListener('scroll', controlNavbar);
+  // Cierra el menú móvil al navegar
+  useEffect(() => {
+    setIsOpen(false);
+  }, [pathname]);
 
-    // Limpieza del event listener
-    return () => {
-      window.removeEventListener('scroll', controlNavbar);
-    };
-  }, [lastScrollY]);
-
-  // Variantes de animación para el menú móvil
   const menuVariants: Variants = {
-    closed: {
-      opacity: 0,
-      height: 0,
-      transition: {
-        duration: 0.3,
-        when: "afterChildren" as const
-      }
-    },
-    open: {
-      opacity: 1,
-      height: "auto",
-      transition: {
-        duration: 0.3,
-        when: "beforeChildren" as const,
-        staggerChildren: 0.1
-      }
-    }
+    closed: { opacity: 0, height: 0, transition: { duration: 0.2, ease: EASE_OUT, when: 'afterChildren' } },
+    open: { opacity: 1, height: 'auto', transition: { duration: 0.2, ease: EASE_OUT, when: 'beforeChildren', staggerChildren: 0.04 } },
   };
 
-  // Variantes para los elementos del menú
   const itemVariants: Variants = {
-    closed: {
-      opacity: 0,
-      y: 20,
-      transition: { duration: 0.2 }
-    },
-    open: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.2 }
-    }
+    closed: { opacity: 0, y: 8, transition: { duration: 0.15 } },
+    open: { opacity: 1, y: 0, transition: { duration: 0.2, ease: EASE_OUT } },
   };
 
   return (
     <motion.nav
-      initial={{ translateY: 0 }}
-      animate={{ translateY: isVisible ? 0 : '-100%' }}
-      transition={{ duration: 0.3 }}
-      className={`bg-gradient-to-l from-[#561A16] via-[#C6441C]  to-white shadow-md fixed w-full z-50`}
+      initial={false}
+      animate={{ y: isVisible || isOpen ? 0 : '-100%' }}
+      transition={{ duration: 0.2, ease: EASE_OUT }}
+      className="bg-gradient-to-l from-[#561A16] via-[#C6441C] to-white shadow-md fixed w-full z-50"
+      aria-label="Navegación principal"
     >
       <div className="container px-4">
         <div className="flex justify-between items-center h-16">
           {/* Logo */}
-          <div className="flex-shrink-0 flex items-center ">
-            <div className="h-8 w-32 rounded flex items-center justify-center text-white font-bold ">
-              <Link href="/">
-                <Image src="/assets/logohorizontal.png" alt="Logo" width={150} height={60} />
-              </Link>
-            </div>
-          </div>
+          <Link href="/" className="flex-shrink-0 flex items-center" aria-label="Colombo Farmacéutica - Inicio">
+            <Image src="/assets/logohorizontal.png" alt="Colombo Farmacéutica" width={150} height={60} priority />
+          </Link>
 
           {/* Desktop Menu */}
           <div className="hidden lg:flex items-center space-x-4 xl:space-x-7 font-open text-sm xl:text-base">
-            <a href="/" className="text-white hover:text-orange-600 px-2 xl:px-3 py-2 font-medium transition-colors">
-              Inicio
-            </a>
-            <a href="/about" className="text-white hover:text-orange-600 px-2 xl:px-3 py-2 font-medium transition-colors whitespace-nowrap">
-              Sobre Nosotros
-            </a>
-            <a href="/products" className="text-white hover:text-orange-600 px-2 xl:px-3 py-2 font-medium transition-colors">
-              Productos
-            </a>
-            <a href="/services" className="text-white hover:text-orange-600 px-2 xl:px-3 py-2 font-medium transition-colors">
-              Servicios
-            </a>
-            <a href="/PQRS" className="text-white hover:text-orange-600 px-2 xl:px-3 py-2 font-medium transition-colors">
-              PQRS
-            </a>
-            <a href="/etic" className="text-white hover:text-orange-600 px-2 xl:px-3 py-2 font-medium transition-colors whitespace-nowrap">
-              Línea Ética
-            </a>
-            <a href="/trabaja-con-nosotros" className="text-white hover:text-orange-600 px-2 xl:px-3 py-2 font-medium transition-colors whitespace-nowrap">
-              Trabaja con Nosotros
-            </a>
+            {NAV_LINKS.map(({ href, label }) => {
+              const active = isActive(pathname, href);
+              return (
+                <Link
+                  key={href}
+                  href={href}
+                  aria-current={active ? 'page' : undefined}
+                  className={`whitespace-nowrap rounded-sm px-2 xl:px-3 py-2 font-medium text-white transition-colors duration-150 hover:text-white/70 focus-visible:outline-2 focus-visible:outline-white ${active ? 'underline decoration-2 underline-offset-8' : ''}`}
+                >
+                  {label}
+                </Link>
+              );
+            })}
           </div>
 
           {/* Mobile Menu Button */}
           <div className="lg:hidden">
             <button
-              onClick={toggleMenu}
-              className="inline-flex items-center justify-center p-2 rounded-md text-white hover:text-orange-600 focus:outline-none"
+              type="button"
+              onClick={() => setIsOpen((o) => !o)}
+              aria-label={isOpen ? 'Cerrar menú' : 'Abrir menú'}
+              aria-expanded={isOpen}
+              aria-controls="mobile-menu"
+              className="inline-flex items-center justify-center p-2 rounded-md text-white transition-colors duration-150 hover:text-white/70 focus-visible:outline-2 focus-visible:outline-white"
             >
               <AnimatePresence mode="wait" initial={false}>
-                {isOpen ? (
-                  <motion.div
-                    key="close"
-                    initial={{ rotate: -90, opacity: 0 }}
-                    animate={{ rotate: 0, opacity: 1 }}
-                    exit={{ rotate: 90, opacity: 0 }}
-                    transition={{ duration: 0.2 }}
-                  >
-                    <X className="block h-6 w-6" aria-hidden="true" />
-                  </motion.div>
-                ) : (
-                  <motion.div
-                    key="menu"
-                    initial={{ rotate: 90, opacity: 0 }}
-                    animate={{ rotate: 0, opacity: 1 }}
-                    exit={{ rotate: -90, opacity: 0 }}
-                    transition={{ duration: 0.2 }}
-                  >
-                    <Menu className="block h-6 w-6" aria-hidden="true" />
-                  </motion.div>
-                )}
+                <motion.span
+                  key={isOpen ? 'close' : 'menu'}
+                  initial={{ opacity: 0, scale: 0.8 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.8 }}
+                  transition={{ duration: 0.15, ease: EASE_OUT }}
+                  className="block"
+                >
+                  {isOpen ? <X className="h-6 w-6" aria-hidden /> : <Menu className="h-6 w-6" aria-hidden />}
+                </motion.span>
               </AnimatePresence>
             </button>
           </div>
         </div>
       </div>
 
-      {/* Mobile Menu with AnimatePresence */}
+      {/* Mobile Menu */}
       <AnimatePresence>
         {isOpen && (
           <motion.div
+            id="mobile-menu"
             className="lg:hidden overflow-hidden"
             variants={menuVariants}
             initial="closed"
             animate="open"
             exit="closed"
           >
-            <div className="px-4 pt-3 pb-5 space-y-1 bg-gradient-to-br from-white via-white to-orange-600 shadow-2xl border-t border-white/20">
-              <motion.a
-                href="/"
-                onClick={() => setIsOpen(false)}
-                className="block px-4 py-2.5 rounded-xl text-base font-semibold text-[#561A16] hover:text-[#C6441C] hover:bg-white/60 transition-all duration-200"
-                variants={itemVariants}
-              >
-                Inicio
-              </motion.a>
-              <motion.a
-                href="/about"
-                onClick={() => setIsOpen(false)}
-                className="block px-4 py-2.5 rounded-xl text-base font-semibold text-[#561A16] hover:text-[#C6441C] hover:bg-white/60 transition-all duration-200"
-                variants={itemVariants}
-              >
-                Sobre nosotros
-              </motion.a>
-              <motion.a
-                href="/products"
-                onClick={() => setIsOpen(false)}
-                className="block px-4 py-2.5 rounded-xl text-base font-semibold text-[#561A16] hover:text-[#C6441C] hover:bg-white/60 transition-all duration-200"
-                variants={itemVariants}
-              >
-                Productos
-              </motion.a>
-              <motion.a
-                href="/services"
-                onClick={() => setIsOpen(false)}
-                className="block px-4 py-2.5 rounded-xl text-base font-semibold text-[#561A16] hover:text-[#C6441C] hover:bg-white/60 transition-all duration-200"
-                variants={itemVariants}
-              >
-                Servicios
-              </motion.a>
-              <motion.a
-                href="/PQRS"
-                onClick={() => setIsOpen(false)}
-                className="block px-4 py-2.5 rounded-xl text-base font-semibold text-[#561A16] hover:text-[#C6441C] hover:bg-white/60 transition-all duration-200"
-                variants={itemVariants}
-              >
-                PQRS
-              </motion.a>
-              <motion.a
-                href="/etic"
-                onClick={() => setIsOpen(false)}
-                className="block px-4 py-2.5 rounded-xl text-base font-semibold text-[#561A16] hover:text-[#C6441C] hover:bg-white/60 transition-all duration-200"
-                variants={itemVariants}
-              >
-                Línea Ética
-              </motion.a>
-              <motion.a
-                href="/trabaja-con-nosotros"
-                onClick={() => setIsOpen(false)}
-                className="block px-4 py-2.5 rounded-xl text-base font-semibold text-[#561A16] hover:text-[#C6441C] hover:bg-white/60 transition-all duration-200"
-                variants={itemVariants}
-              >
-                Trabaja con Nosotros
-              </motion.a>
-
+            <div className="px-4 pt-3 pb-5 space-y-1 bg-gradient-to-br from-white via-white to-[#D4741C] shadow-2xl border-t border-white/20">
+              {NAV_LINKS.map(({ href, label }) => {
+                const active = isActive(pathname, href);
+                return (
+                  <motion.div key={href} variants={itemVariants}>
+                    <Link
+                      href={href}
+                      aria-current={active ? 'page' : undefined}
+                      className={`block px-4 py-2.5 rounded-xl text-base font-semibold transition-colors duration-150 hover:text-[#C6441C] hover:bg-white/60 ${active ? 'bg-white/70 text-[#C6441C]' : 'text-[#561A16]'}`}
+                    >
+                      {label}
+                    </Link>
+                  </motion.div>
+                );
+              })}
             </div>
           </motion.div>
         )}

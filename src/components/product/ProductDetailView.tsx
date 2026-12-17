@@ -1,7 +1,7 @@
 // components/product/ProductDetailView.tsx
 'use client';
 import { useState } from 'react';
-import { useRouter } from 'next/navigation';
+import Link from 'next/link';
 import { Producto } from '@/constants/producto';
 import { ProductImageGallery } from './ProductImageGallery';
 import { ProductInfo } from './ProductInfo';
@@ -16,7 +16,6 @@ interface ProductDetailViewProps {
 }
 
 export function ProductDetailView({ product, relatedProducts }: ProductDetailViewProps) {
-    const router = useRouter();
     const [quantity, setQuantity] = useState(1);
 
     const categoryName = getCategoryName(product.categoria);
@@ -44,7 +43,7 @@ export function ProductDetailView({ product, relatedProducts }: ProductDetailVie
 
 
     return (
-        <div className="w-full pt-16 min-h-screen bg-gradient-to-br from-white via-white to-orange-50">
+        <div className="w-full pt-16 min-h-screen bg-gradient-to-br from-white via-white to-[#D4741C]/10">
             <div className="container mx-auto px-4 py-8">
                 {/* Breadcrumb */}
                 <Breadcrumb items={breadcrumbItems} />
@@ -79,12 +78,12 @@ export function ProductDetailView({ product, relatedProducts }: ProductDetailVie
 
                 {/* Botón Volver */}
                 <div className="text-center mt-8">
-                    <button
-                        onClick={() => router.push(`/products/${product.categoria}`)}
-                        className="bg-white text-[#561A16] border-2 border-[#561A16] px-6 py-3 rounded-lg hover:bg-[#561A16] hover:text-white transition-colors font-medium"
+                    <Link
+                        href={`/products/${product.categoria}`}
+                        className="inline-block bg-white text-[#561A16] border-2 border-[#561A16] px-6 py-3 rounded-lg hover:bg-[#561A16] hover:text-white transition-colors font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C6441C]"
                     >
                         ← Volver a {categoryName}
-                    </button>
+                    </Link>
                 </div>
             </div>
         </div>

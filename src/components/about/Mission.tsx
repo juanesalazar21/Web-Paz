@@ -1,31 +1,6 @@
-"use client";
-import { motion } from "framer-motion";
-import { useEffect, useState } from "react";
+import Reveal from '../ui/Reveal';
 
 const Mission = () => {
-  const [isInView, setIsInView] = useState(false);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsInView(true);
-        }
-      },
-      { threshold: 0.5 },
-    );
-
-    const element = document.getElementById("mission-section");
-    if (element) {
-      observer.observe(element);
-    }
-
-    return () => {
-      if (element) {
-        observer.unobserve(element);
-      }
-    };
-  }, []);
 
   return (
     <section
@@ -37,31 +12,16 @@ const Mission = () => {
           {/* Left Content Section */}
           <div className="w-full md:w-1/2 flex items-center justify-center bg-white py-10 px-4 sm:px-8 lg:px-12">
             <div className="w-full max-w-lg">
-              <div className="border-l-4 border-orange-500 pl-4 mb-6">
-                <motion.h2
-                  className="text-3xl sm:text-4xl font-bold text-[#561A16]"
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: isInView ? 1 : 0 }}
-                  transition={{ delay: 0.2, duration: 0.5 }}
-                >
-                  Misión
-                </motion.h2>
-                <motion.h3
-                  className="text-xl sm:text-2xl font-semibold text-[#561A16] mt-2"
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: isInView ? 1 : 0 }}
-                  transition={{ delay: 0.4, duration: 0.5 }}
-                >
+              <Reveal className="border-l-4 border-[#C6441C] pl-4 mb-6">
+                <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[#C6441C]">
                   Colombo Farmacéutica S.A.S
-                </motion.h3>
-              </div>
+                </p>
+                <h2 className="mt-2 font-poppins text-3xl sm:text-4xl font-semibold tracking-tight text-[#561A16]">
+                  Misión
+                </h2>
+              </Reveal>
 
-              <motion.div
-                className="text-[#561A16] text-base sm:text-lg leading-relaxed"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: isInView ? 1 : 0 }}
-                transition={{ delay: 0.6, duration: 0.5 }}
-              >
+              <Reveal delay={0.08} className="text-[#561A16] text-base sm:text-lg leading-relaxed">
                 <p>
                   Comercializar y distribuir medicamentos, dispositivos médicos,
                   cosméticos, productos de aseo, higiene y limpieza, destinados
@@ -74,7 +34,7 @@ const Mission = () => {
                   orientado al bienestar de la comunidad y al desarrollo
                   sostenible nacional e internacional.
                 </p>
-              </motion.div>
+              </Reveal>
             </div>
           </div>
 

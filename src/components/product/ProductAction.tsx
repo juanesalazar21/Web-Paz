@@ -1,7 +1,8 @@
 // components/product/ProductActions.tsx
 'use client';
 
-import { Share, Share2, ShoppingCart } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { Share2, ShoppingCart } from "lucide-react";
 
 interface ProductActionsProps {
     quantity: number;
@@ -14,6 +15,36 @@ export function ProductActions({
     onQuantityChange,
     onAddToCart,
 }: ProductActionsProps) {
+    const [copied, setCopied] = useState(false);
+    const copiedTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+    useEffect(() => {
+        return () => {
+            if (copiedTimeout.current) clearTimeout(copiedTimeout.current);
+        };
+    }, []);
+
+    const handleShare = async () => {
+        const url = location.href;
+        if (typeof navigator.share === 'function') {
+            try {
+                await navigator.share({ title: document.title, url });
+                return;
+            } catch (err) {
+                // El usuario canceló: no hacer nada
+                if (err instanceof DOMException && err.name === 'AbortError') return;
+            }
+        }
+        try {
+            await navigator.clipboard.writeText(url);
+            setCopied(true);
+            if (copiedTimeout.current) clearTimeout(copiedTimeout.current);
+            copiedTimeout.current = setTimeout(() => setCopied(false), 2000);
+        } catch {
+            // Portapapeles no disponible
+        }
+    };
+
     const handleIncrement = () => {
         onQuantityChange(quantity + 1);
     };
@@ -75,10 +106,12 @@ export function ProductActions({
                 {/* Botones Secundarios */}
                 <div className="grid grid-cols-1 gap-3">
                     <button
+                        type="button"
+                        onClick={handleShare}
                         className="py-3 px-4 border-2 border-gray-300 text-gray-700 rounded-lg font-medium hover:border-[#D4741C] hover:text-[#D4741C] transition-colors flex items-center justify-center space-x-2"
                     >
-                        <Share2 className="w-5 h-5" />
-                        <span>Compartir</span>
+                        <Share2 className="w-5 h-5" aria-hidden="true" />
+                        <span aria-live="polite">{copied ? 'Enlace copiado' : 'Compartir'}</span>
                     </button>
                 </div>
             </div>
