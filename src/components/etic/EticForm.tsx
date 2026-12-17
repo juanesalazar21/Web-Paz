@@ -20,6 +20,10 @@ import {
 } from 'lucide-react';
 import { motion, AnimatePresence, type Variants } from 'framer-motion';
 
+const EASE_OUT: [number, number, number, number] = [0.23, 1, 0.32, 1];
+
+const INPUT_FOCUS = 'focus:border-[#C6441C] focus:ring-2 focus:ring-[#C6441C]/30 focus:outline-none';
+
 const LineaEticaForm = () => {
     const [currentStep, setCurrentStep] = useState(0);
     const [numberLE, setNumberLE] = useState(0);
@@ -55,25 +59,26 @@ const LineaEticaForm = () => {
         visible: {
             opacity: 1,
             transition: {
-                duration: 0.5,
-                staggerChildren: 0.1
+                duration: 0.25,
+                ease: EASE_OUT,
+                staggerChildren: 0.04
             }
         }
     };
 
     const itemVariants: Variants = {
-        hidden: { opacity: 0, y: 20 },
+        hidden: { opacity: 0, y: 8 },
         visible: {
             opacity: 1,
             y: 0,
             transition: {
-                duration: 0.5,
-                ease: "easeOut" as const
+                duration: 0.25,
+                ease: EASE_OUT
             }
         }
     };
 
-    const slideVariants = {
+    const slideVariants: Variants = {
         enter: (direction: number) => ({
             x: direction > 0 ? 100 : -100,
             opacity: 0
@@ -82,15 +87,16 @@ const LineaEticaForm = () => {
             x: 0,
             opacity: 1,
             transition: {
-                duration: 0.4,
-                ease: "easeOut" as const
+                duration: 0.3,
+                ease: EASE_OUT
             }
         },
         exit: (direction: number) => ({
             x: direction > 0 ? -100 : 100,
             opacity: 0,
             transition: {
-                duration: 0.3
+                duration: 0.2,
+                ease: EASE_OUT
             }
         })
     };
@@ -238,7 +244,7 @@ const LineaEticaForm = () => {
                     >
                         <motion.div variants={itemVariants} className="text-center mb-8">
                             <Shield className="w-16 h-16 mx-auto mb-4" style={{ color: colorPalette.primary }} />
-                            <h3 className="text-2xl md:text-3xl font-bold mb-3" style={{ color: colorPalette.primary }}>
+                            <h3 id="etic-tipo-heading" className="text-2xl md:text-3xl font-bold mb-3" style={{ color: colorPalette.primary }}>
                                 Línea Ética Empresarial
                             </h3>
                             <p className="text-lg" style={{ color: colorPalette.muted }}>
@@ -246,7 +252,12 @@ const LineaEticaForm = () => {
                             </p>
                         </motion.div>
 
-                        <motion.div variants={containerVariants} className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <motion.div
+                            variants={containerVariants}
+                            role="group"
+                            aria-labelledby="etic-tipo-heading"
+                            className="grid grid-cols-1 md:grid-cols-2 gap-4"
+                        >
                             {tiposReporte.map((tipo, index) => {
                                 const IconComponent = tipo.icon;
                                 const isSelected = formData.tipoReporte === tipo.id;
@@ -254,12 +265,13 @@ const LineaEticaForm = () => {
                                 return (
                                     <motion.button
                                         key={tipo.id}
-                                        variants={itemVariants}
-                                        initial={{ opacity: 0, y: 30 }}
+                                        type="button"
+                                        aria-pressed={isSelected}
+                                        initial={{ opacity: 0, y: 8 }}
                                         animate={{ opacity: 1, y: 0 }}
-                                        transition={{ delay: index * 0.1 }}
+                                        transition={{ delay: index * 0.04, duration: 0.25, ease: EASE_OUT }}
                                         onClick={() => handleInputChange('tipoReporte', tipo.id)}
-                                        className={`relative p-4 md:p-6 rounded-xl border-2 transition-all duration-200 ${isSelected
+                                        className={`relative p-4 md:p-6 rounded-xl border-2 transition-[border-color,background-color,box-shadow] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C6441C]/40 ${isSelected
                                             ? 'shadow-lg border-opacity-100'
                                             : 'border-gray-200 border-opacity-50 bg-white hover:border-gray-300'
                                             }`}
@@ -267,8 +279,7 @@ const LineaEticaForm = () => {
                                             borderColor: isSelected ? tipo.color : '',
                                             backgroundColor: isSelected ? tipo.lightColor : 'white',
                                         }}
-                                        whileHover={{ scale: 1.02 }}
-                                        whileTap={{ scale: 0.98 }}
+                                        whileTap={{ scale: 0.97 }}
                                     >
                                         {isSelected && (
                                             <motion.div
@@ -281,13 +292,12 @@ const LineaEticaForm = () => {
                                         )}
 
                                         <div className="flex flex-col items-center text-center space-y-2 md:space-y-3">
-                                            <motion.div
-                                                whileHover={{ rotate: 5, scale: 1.1 }}
+                                            <div
                                                 className="p-2 md:p-3 rounded-xl"
                                                 style={{ backgroundColor: tipo.color }}
                                             >
                                                 <IconComponent className="w-5 h-5 md:w-6 md:h-6 text-white" />
-                                            </motion.div>
+                                            </div>
                                             <h4 className={`font-semibold text-sm md:text-base ${isSelected ? '' : 'text-gray-700'
                                                 }`} style={{ color: isSelected ? tipo.color : '' }}>
                                                 {tipo.nombre}
@@ -314,7 +324,7 @@ const LineaEticaForm = () => {
                     >
                         <motion.div variants={itemVariants} className="text-center mb-8">
                             <Eye className="w-12 h-12 mx-auto mb-4" style={{ color: colorPalette.primary }} />
-                            <h3 className="text-2xl md:text-3xl font-bold mb-3" style={{ color: colorPalette.primary }}>
+                            <h3 id="etic-modalidad-heading" className="text-2xl md:text-3xl font-bold mb-3" style={{ color: colorPalette.primary }}>
                                 Modalidad del Reporte
                             </h3>
                             <p className="text-lg" style={{ color: colorPalette.muted }}>
@@ -322,7 +332,12 @@ const LineaEticaForm = () => {
                             </p>
                         </motion.div>
 
-                        <motion.div variants={containerVariants} className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <motion.div
+                            variants={containerVariants}
+                            role="group"
+                            aria-labelledby="etic-modalidad-heading"
+                            className="grid grid-cols-1 md:grid-cols-2 gap-4"
+                        >
                             {[
                                 {
                                     anonymous: false,
@@ -341,10 +356,13 @@ const LineaEticaForm = () => {
                             ].map((modalidad, index) => (
                                 <motion.button
                                     key={modalidad.title}
-                                    variants={itemVariants}
-                                    transition={{ delay: index * 0.1 }}
+                                    type="button"
+                                    aria-pressed={formData.esAnonimo === modalidad.anonymous}
+                                    initial={{ opacity: 0, y: 8 }}
+                                    animate={{ opacity: 1, y: 0 }}
+                                    transition={{ delay: index * 0.04, duration: 0.25, ease: EASE_OUT }}
                                     onClick={() => handleInputChange('esAnonimo', modalidad.anonymous)}
-                                    className={`relative p-4 md:p-6 rounded-xl border-2 transition-all duration-200 ${formData.esAnonimo === modalidad.anonymous
+                                    className={`relative p-4 md:p-6 rounded-xl border-2 transition-[border-color,background-color,box-shadow] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C6441C]/40 ${formData.esAnonimo === modalidad.anonymous
                                         ? 'shadow-lg border-opacity-100'
                                         : 'border-gray-200 border-opacity-50 bg-white hover:border-gray-300'
                                         }`}
@@ -352,8 +370,7 @@ const LineaEticaForm = () => {
                                         borderColor: formData.esAnonimo === modalidad.anonymous ? modalidad.color : '',
                                         backgroundColor: formData.esAnonimo === modalidad.anonymous ? `${modalidad.color}20` : 'white',
                                     }}
-                                    whileHover={{ scale: 1.02 }}
-                                    whileTap={{ scale: 0.98 }}
+                                    whileTap={{ scale: 0.97 }}
                                 >
                                     {formData.esAnonimo === modalidad.anonymous && (
                                         <motion.div
@@ -415,69 +432,72 @@ const LineaEticaForm = () => {
                                 </h4>
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                     <div className="space-y-2">
-                                        <label className="block text-sm font-medium text-gray-700">
+                                        <label htmlFor="etic-nombre" className="block text-sm font-medium text-gray-700">
                                             Nombre Completo *
                                         </label>
                                         <div className="relative">
-                                            <User className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-400" />
+                                            <User aria-hidden="true" className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-400" />
                                             <input
+                                                id="etic-nombre"
+                                                name="nombre"
                                                 type="text"
                                                 value={formData.nombre}
                                                 onChange={(e) => handleInputChange('nombre', e.target.value)}
-                                                className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:border-blue-500 focus:outline-none transition-colors"
-                                                style={{
-                                                    borderColor: formData.nombre.length >= 3 ? colorPalette.secondary : '#D1D5DB'
-                                                }}
+                                                aria-invalid={(formData.nombre.length > 0 && formData.nombre.length < 3) || undefined}
+                                                aria-describedby={formData.nombre.length > 0 && formData.nombre.length < 3 ? 'etic-nombre-error' : undefined}
+                                                className={`w-full pl-10 pr-4 py-3 border rounded-lg ${INPUT_FOCUS} transition-[border-color,box-shadow] duration-150 ${formData.nombre.length >= 3 ? 'border-[#D4741C]' : 'border-gray-300'}`}
                                                 placeholder="Tu nombre completo"
                                             />
                                         </div>
                                         {formData.nombre.length > 0 && formData.nombre.length < 3 && (
-                                            <p className="text-red-500 text-xs mt-1">El nombre debe tener al menos 3 caracteres</p>
+                                            <p id="etic-nombre-error" className="text-red-500 text-xs mt-1">El nombre debe tener al menos 3 caracteres</p>
                                         )}
                                     </div>
 
                                     <div className="space-y-2">
-                                        <label className="block text-sm font-medium text-gray-700">
+                                        <label htmlFor="etic-telefono" className="block text-sm font-medium text-gray-700">
                                             Teléfono *
                                         </label>
                                         <div className="relative">
-                                            <Phone className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-400" />
+                                            <Phone aria-hidden="true" className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-400" />
                                             <input
+                                                id="etic-telefono"
+                                                name="telefono"
                                                 type="tel"
                                                 value={formData.telefono}
                                                 onChange={(e) => handleInputChange('telefono', e.target.value.replace(/[^\d]/g, ''))}
-                                                className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:border-blue-500 focus:outline-none transition-colors"
-                                                style={{
-                                                    borderColor: formData.telefono.length >= 7 ? colorPalette.secondary : '#D1D5DB'
-                                                }}
+                                                aria-invalid={(formData.telefono.length > 0 && formData.telefono.length < 7) || undefined}
+                                                aria-describedby={formData.telefono.length > 0 && formData.telefono.length < 7 ? 'etic-telefono-error' : undefined}
+                                                className={`w-full pl-10 pr-4 py-3 border rounded-lg ${INPUT_FOCUS} transition-[border-color,box-shadow] duration-150 ${formData.telefono.length >= 7 ? 'border-[#D4741C]' : 'border-gray-300'}`}
                                                 placeholder="300 123 4567"
                                                 maxLength={10}
                                             />
                                         </div>
                                         {formData.telefono.length > 0 && formData.telefono.length < 7 && (
-                                            <p className="text-red-500 text-xs mt-1">El teléfono debe tener al menos 7 dígitos</p>
+                                            <p id="etic-telefono-error" className="text-red-500 text-xs mt-1">El teléfono debe tener al menos 7 dígitos</p>
                                         )}
                                     </div>
 
                                     <div className="md:col-span-2 space-y-2">
-                                        <label className="block text-sm font-medium text-gray-700">
+                                        <label htmlFor="etic-email" className="block text-sm font-medium text-gray-700">
                                             Correo Electrónico *
                                         </label>
                                         <div className="relative">
-                                            <Mail className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-400" />
+                                            <Mail aria-hidden="true" className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-400" />
                                             <input
+                                                id="etic-email"
+                                                name="email"
                                                 type="email"
                                                 value={formData.email}
                                                 onChange={(e) => handleInputChange('email', e.target.value)}
-                                                className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:border-blue-500 focus:outline-none transition-colors"
-                                                style={{
-                                                    borderColor: /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email) ? colorPalette.secondary : '#D1D5DB'
-                                                }}
+                                                aria-invalid={(formData.email.length > 0 && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) || undefined}
+                                                aria-describedby={formData.email.length > 0 && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email) ? 'etic-email-error' : undefined}
+                                                className={`w-full pl-10 pr-4 py-3 border rounded-lg ${INPUT_FOCUS} transition-[border-color,box-shadow] duration-150 ${/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email) ? 'border-[#D4741C]' : 'border-gray-300'}`}
                                                 placeholder="tu@email.com"
                                             />
                                         </div>
                                         {formData.email.length > 0 && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email) && (
-                                            <p className="text-red-500 text-xs mt-1">Ingresa un correo electrónico válido</p>
+                                            <p id="etic-email-error" className="text-red-500 text-xs mt-1">Ingresa un correo electrónico válido</p>
                                         )}
                                     </div>
                                 </div>
@@ -490,49 +510,51 @@ const LineaEticaForm = () => {
                         <motion.div variants={containerVariants} className="space-y-6">
                             <motion.div variants={itemVariants} className="grid grid-cols-1 md:grid-cols-2 gap-6">
                                 <div className="space-y-3">
-                                    <label className="block text-sm font-semibold" style={{ color: colorPalette.primary }}>
+                                    <label htmlFor="etic-personas" className="block text-sm font-semibold" style={{ color: colorPalette.primary }}>
                                         ¿Quiénes estuvieron involucrados? *
                                     </label>
-                                    <motion.textarea
+                                    <textarea
+                                        id="etic-personas"
+                                        name="personas"
                                         value={formData.personas}
                                         onChange={(e) => handleInputChange('personas', e.target.value)}
                                         rows={3}
-                                        className="w-full px-4 py-3 border-2 rounded-xl focus:outline-none focus:ring-4 transition-all resize-none"
-                                        style={{ borderColor: '#E5E7EB' }}
+                                        className={`w-full px-4 py-3 border-2 border-gray-200 rounded-xl ${INPUT_FOCUS} transition-[border-color,box-shadow] duration-150 resize-none`}
                                         placeholder="Nombres, cargos o descripciones..."
-                                        whileFocus={{ scale: 1.01 }}
                                     />
                                 </div>
 
                                 <motion.div variants={itemVariants} className="space-y-4">
                                     <div className="space-y-3">
-                                        <label className="block text-sm font-semibold" style={{ color: colorPalette.primary }}>
+                                        <label htmlFor="etic-fecha" className="block text-sm font-semibold" style={{ color: colorPalette.primary }}>
                                             ¿Cuándo ocurrió?
                                         </label>
                                         <div className="relative">
-                                            <Calendar className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-400" />
+                                            <Calendar aria-hidden="true" className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-400" />
                                             <input
+                                                id="etic-fecha"
+                                                name="fecha"
                                                 type="date"
                                                 value={formData.fecha}
                                                 onChange={(e) => handleInputChange('fecha', e.target.value)}
-                                                className="w-full pl-10 pr-4 py-3 border-2 rounded-xl focus:outline-none focus:ring-4 transition-all"
-                                                style={{ borderColor: '#E5E7EB' }}
+                                                className={`w-full pl-10 pr-4 py-3 border-2 border-gray-200 rounded-xl ${INPUT_FOCUS} transition-[border-color,box-shadow] duration-150`}
                                             />
                                         </div>
                                     </div>
 
                                     <div className="space-y-3">
-                                        <label className="block text-sm font-semibold" style={{ color: colorPalette.primary }}>
+                                        <label htmlFor="etic-lugar" className="block text-sm font-semibold" style={{ color: colorPalette.primary }}>
                                             ¿Dónde ocurrió?
                                         </label>
                                         <div className="relative">
-                                            <MapPin className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-400" />
+                                            <MapPin aria-hidden="true" className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-400" />
                                             <input
+                                                id="etic-lugar"
+                                                name="lugar"
                                                 type="text"
                                                 value={formData.lugar}
                                                 onChange={(e) => handleInputChange('lugar', e.target.value)}
-                                                className="w-full pl-10 pr-4 py-3 border-2 rounded-xl focus:outline-none focus:ring-4 transition-all"
-                                                style={{ borderColor: '#E5E7EB' }}
+                                                className={`w-full pl-10 pr-4 py-3 border-2 border-gray-200 rounded-xl ${INPUT_FOCUS} transition-[border-color,box-shadow] duration-150`}
                                                 placeholder="Lugar específico..."
                                             />
                                         </div>
@@ -541,51 +563,52 @@ const LineaEticaForm = () => {
                             </motion.div>
 
                             <motion.div variants={itemVariants} className="space-y-4">
-                                <label className="block text-sm font-semibold" style={{ color: colorPalette.primary }}>
+                                <label htmlFor="etic-relacionHechos" className="block text-sm font-semibold" style={{ color: colorPalette.primary }}>
                                     Descripción detallada de los hechos *
                                 </label>
-                                <motion.textarea
+                                <textarea
+                                    id="etic-relacionHechos"
+                                    name="relacionHechos"
                                     value={formData.relacionHechos}
                                     onChange={(e) => handleInputChange('relacionHechos', e.target.value)}
                                     rows={6}
-                                    className="w-full px-4 py-3 border-2 rounded-xl focus:outline-none focus:ring-4 transition-all resize-none"
-                                    style={{
-                                        borderColor: relacionHechosLength >= 20 ? colorPalette.secondary :
-                                            relacionHechosLength >= 10 ? colorPalette.warning : '#E5E7EB'
-                                    }}
+                                    aria-describedby="etic-relacionHechos-count"
+                                    className={`w-full px-4 py-3 border-2 rounded-xl ${INPUT_FOCUS} transition-[border-color,box-shadow] duration-150 resize-none ${relacionHechosLength >= 20 ? 'border-[#D4741C]' :
+                                        relacionHechosLength >= 10 ? 'border-[#D4741C]/50' : 'border-gray-200'
+                                        }`}
                                     placeholder="Describe de forma cronológica y detallada lo que ocurrió..."
-                                    whileFocus={{ scale: 1.01 }}
                                 />
                                 <motion.div
+                                    id="etic-relacionHechos-count"
                                     initial={{ opacity: 0 }}
                                     animate={{ opacity: 1 }}
+                                    transition={{ duration: 0.25, ease: EASE_OUT }}
                                     className="flex justify-between items-center text-sm"
                                 >
                                     <span style={{ color: colorPalette.muted }}>Mínimo 20 caracteres</span>
-                                    <motion.span
+                                    <span
                                         style={{
                                             color: relacionHechosLength >= 20 ? colorPalette.success :
-                                                relacionHechosLength >= 10 ? colorPalette.warning : colorPalette.error
+                                                relacionHechosLength >= 10 ? colorPalette.secondary : colorPalette.error
                                         }}
-                                        animate={{ scale: relacionHechosLength > 0 ? 1.1 : 1 }}
                                     >
                                         {relacionHechosLength} caracteres{relacionHechosLength >= 20 && ' ✓'}
-                                    </motion.span>
+                                    </span>
                                 </motion.div>
                             </motion.div>
 
                             <motion.div variants={itemVariants} className="space-y-3">
-                                <label className="block text-sm font-semibold" style={{ color: colorPalette.primary }}>
+                                <label htmlFor="etic-detallesAdicionales" className="block text-sm font-semibold" style={{ color: colorPalette.primary }}>
                                     Detalles adicionales (opcional)
                                 </label>
-                                <motion.textarea
+                                <textarea
+                                    id="etic-detallesAdicionales"
+                                    name="detallesAdicionales"
                                     value={formData.detallesAdicionales}
                                     onChange={(e) => handleInputChange('detallesAdicionales', e.target.value)}
                                     rows={3}
-                                    className="w-full px-4 py-3 border-2 rounded-xl focus:outline-none focus:ring-4 transition-all resize-none"
-                                    style={{ borderColor: '#E5E7EB' }}
+                                    className={`w-full px-4 py-3 border-2 border-gray-200 rounded-xl ${INPUT_FOCUS} transition-[border-color,box-shadow] duration-150 resize-none`}
                                     placeholder="Información adicional que consideres relevante..."
-                                    whileFocus={{ scale: 1.01 }}
                                 />
                             </motion.div>
                         </motion.div>
@@ -611,41 +634,42 @@ const LineaEticaForm = () => {
                         </motion.div>
 
                         <motion.div variants={containerVariants} className="space-y-6">
-                            <motion.div variants={itemVariants} className="space-y-4">
-                                <label className="block text-sm font-semibold" style={{ color: colorPalette.primary }}>
+                            <motion.fieldset variants={itemVariants} className="space-y-4 border-0 p-0 m-0 min-w-0">
+                                <legend className="block text-sm font-semibold mb-4" style={{ color: colorPalette.primary }}>
                                     ¿Cuentas con alguna prueba? *
-                                </label>
+                                </legend>
                                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                                     {['SÍ', 'NO', 'PARCIALMENTE'].map((option) => (
                                         <motion.button
                                             key={option}
+                                            type="button"
+                                            aria-pressed={formData.tienePruebas === option}
                                             onClick={() => handleInputChange('tienePruebas', option)}
-                                            className={`p-4 rounded-lg border-2 text-center transition-all ${formData.tienePruebas === option
-                                                ? 'border-orange-500 bg-orange-50 text-orange-700'
+                                            className={`p-4 rounded-lg border-2 text-center transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C6441C]/40 ${formData.tienePruebas === option
+                                                ? 'border-[#C6441C] bg-[#D4741C]/10 text-[#561A16]'
                                                 : 'border-gray-200 hover:border-gray-300 bg-white text-gray-600'
                                                 }`}
-                                            whileHover={{ scale: 1.02 }}
-                                            whileTap={{ scale: 0.98 }}
+                                            whileTap={{ scale: 0.97 }}
                                         >
                                             <span className="font-medium">{option}</span>
                                         </motion.button>
                                     ))}
                                 </div>
-                            </motion.div>
+                            </motion.fieldset>
 
                             {formData.tienePruebas && formData.tienePruebas !== 'NO' && (
                                 <motion.div variants={itemVariants} className="space-y-3">
-                                    <label className="block text-sm font-semibold" style={{ color: colorPalette.primary }}>
+                                    <label htmlFor="etic-descripcionPruebas" className="block text-sm font-semibold" style={{ color: colorPalette.primary }}>
                                         Describe las pruebas que tienes
                                     </label>
-                                    <motion.textarea
+                                    <textarea
+                                        id="etic-descripcionPruebas"
+                                        name="descripcionPruebas"
                                         value={formData.descripcionPruebas}
                                         onChange={(e) => handleInputChange('descripcionPruebas', e.target.value)}
                                         rows={4}
-                                        className="w-full px-4 py-3 border-2 rounded-xl focus:outline-none focus:ring-4 transition-all resize-none"
-                                        style={{ borderColor: '#E5E7EB' }}
+                                        className={`w-full px-4 py-3 border-2 border-gray-200 rounded-xl ${INPUT_FOCUS} transition-[border-color,box-shadow] duration-150 resize-none`}
                                         placeholder="Describe qué tipo de evidencias tienes..."
-                                        whileFocus={{ scale: 1.01 }}
                                     />
                                 </motion.div>
                             )}
@@ -674,32 +698,32 @@ const LineaEticaForm = () => {
 
                         <motion.div variants={containerVariants} className="space-y-6">
                             <motion.div variants={itemVariants} className="space-y-3">
-                                <label className="block text-sm font-semibold" style={{ color: colorPalette.primary }}>
+                                <label htmlFor="etic-sugerenciaPrevencion" className="block text-sm font-semibold" style={{ color: colorPalette.primary }}>
                                     Sugerencias para la prevención
                                 </label>
-                                <motion.textarea
+                                <textarea
+                                    id="etic-sugerenciaPrevencion"
+                                    name="sugerenciaPrevencion"
                                     value={formData.sugerenciaPrevencion}
                                     onChange={(e) => handleInputChange('sugerenciaPrevencion', e.target.value)}
                                     rows={4}
-                                    className="w-full px-4 py-3 border-2 rounded-xl focus:outline-none focus:ring-4 transition-all resize-none"
-                                    style={{ borderColor: '#E5E7EB' }}
+                                    className={`w-full px-4 py-3 border-2 border-gray-200 rounded-xl ${INPUT_FOCUS} transition-[border-color,box-shadow] duration-150 resize-none`}
                                     placeholder="Propón medidas preventivas..."
-                                    whileFocus={{ scale: 1.01 }}
                                 />
                             </motion.div>
 
                             <motion.div variants={itemVariants} className="space-y-3">
-                                <label className="block text-sm font-semibold" style={{ color: colorPalette.primary }}>
+                                <label htmlFor="etic-sugerenciaCorreccion" className="block text-sm font-semibold" style={{ color: colorPalette.primary }}>
                                     Sugerencias para la corrección
                                 </label>
-                                <motion.textarea
+                                <textarea
+                                    id="etic-sugerenciaCorreccion"
+                                    name="sugerenciaCorreccion"
                                     value={formData.sugerenciaCorreccion}
                                     onChange={(e) => handleInputChange('sugerenciaCorreccion', e.target.value)}
                                     rows={4}
-                                    className="w-full px-4 py-3 border-2 rounded-xl focus:outline-none focus:ring-4 transition-all resize-none"
-                                    style={{ borderColor: '#E5E7EB' }}
+                                    className={`w-full px-4 py-3 border-2 border-gray-200 rounded-xl ${INPUT_FOCUS} transition-[border-color,box-shadow] duration-150 resize-none`}
                                     placeholder="Sugiere mejoras en los procedimientos..."
-                                    whileFocus={{ scale: 1.01 }}
                                 />
                             </motion.div>
                         </motion.div>
@@ -769,27 +793,27 @@ const LineaEticaForm = () => {
                             <CheckCircle className="w-16 h-16 md:w-20 md:h-20 text-green-500" />
                         </motion.div>
                         <motion.h3
-                            initial={{ y: 30, opacity: 0 }}
+                            initial={{ y: 8, opacity: 0 }}
                             animate={{ y: 0, opacity: 1 }}
-                            transition={{ delay: 0.3 }}
+                            transition={{ delay: 0.12, duration: 0.25, ease: EASE_OUT }}
                             className="text-3xl font-bold mb-4"
                             style={{ color: colorPalette.primary }}
                         >
                             ¡Reporte Enviado Exitosamente!
                         </motion.h3>
                         <motion.p
-                            initial={{ y: 30, opacity: 0 }}
+                            initial={{ y: 8, opacity: 0 }}
                             animate={{ y: 0, opacity: 1 }}
-                            transition={{ delay: 0.4 }}
+                            transition={{ delay: 0.16, duration: 0.25, ease: EASE_OUT }}
                             className="text-xl mb-8 max-w-2xl mx-auto"
                             style={{ color: colorPalette.muted }}
                         >
                             Hemos recibido tu {formData.tipoReporte.toLowerCase()}. El Comité de Convivencia Laboral evaluará tu caso.
                         </motion.p>
                         <motion.div
-                            initial={{ y: 30, opacity: 0 }}
+                            initial={{ y: 8, opacity: 0 }}
                             animate={{ y: 0, opacity: 1 }}
-                            transition={{ delay: 0.5 }}
+                            transition={{ delay: 0.2, duration: 0.25, ease: EASE_OUT }}
                             className="bg-white rounded-2xl p-6 shadow-lg max-w-md mx-auto"
                         >
                             <h4 className="font-semibold mb-4 text-lg" style={{ color: colorPalette.primary }}>
@@ -836,28 +860,26 @@ const LineaEticaForm = () => {
         <div className="max-w-4xl mx-auto p-4">
             {/* Progress bar IDÉNTICA al PQRS */}
             <motion.div
-                initial={{ opacity: 0, y: -20 }}
+                initial={{ opacity: 0, y: -8 }}
                 animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.25, ease: EASE_OUT }}
                 className="mb-8"
             >
                 <div className="flex items-center justify-between mb-4">
                     {steps.map((step, index) => (
                         <React.Fragment key={index}>
-                            <motion.div
-                                whileHover={{ scale: 1.1 }}
+                            <div
                                 className="flex flex-col items-center text-center"
+                                aria-current={index === currentStep ? 'step' : undefined}
                             >
-                                <motion.div
-                                    className={`w-10 h-10 rounded-full flex items-center justify-center text-sm font-bold transition-all duration-300 ${index <= currentStep
-                                        ? 'bg-orange-600 text-white shadow-lg'
+                                <div
+                                    className={`w-10 h-10 rounded-full flex items-center justify-center text-sm font-bold transition-[background-color,color,box-shadow] duration-200 ${index <= currentStep
+                                        ? 'bg-[#C6441C] text-white shadow-lg'
                                         : 'bg-gray-200 text-gray-500'
-                                        }`}
-                                    animate={{
-                                        scale: index === currentStep ? 1.2 : 1
-                                    }}
+                                        } ${index === currentStep ? 'ring-4 ring-[#C6441C]/20' : ''}`}
                                 >
                                     {index + 1}
-                                </motion.div>
+                                </div>
                                 <div className="mt-2 hidden md:block">
                                     <p className={`font-medium text-sm transition-colors ${index <= currentStep ? 'text-gray-900' : 'text-gray-500'
                                         }`}>
@@ -865,16 +887,13 @@ const LineaEticaForm = () => {
                                     </p>
                                     <p className="text-xs text-gray-500">{step.subtitle}</p>
                                 </div>
-                            </motion.div>
+                            </div>
                             {index < steps.length - 1 && (
                                 <motion.div
-                                    className="flex-1 h-1 mx-4 rounded-full transition-all duration-500"
-                                    style={{
-                                        backgroundColor: index < currentStep ? colorPalette.secondary : '#E5E7EB'
-                                    }}
+                                    className={`flex-1 h-1 mx-4 rounded-full transition-colors duration-200 ${index < currentStep ? 'bg-[#D4741C]' : 'bg-gray-200'}`}
                                     initial={{ scaleX: 0 }}
                                     animate={{ scaleX: 1 }}
-                                    transition={{ delay: index * 0.1 }}
+                                    transition={{ delay: index * 0.04, duration: 0.25, ease: EASE_OUT }}
                                 ></motion.div>
                             )}
                         </React.Fragment>
@@ -901,34 +920,34 @@ const LineaEticaForm = () => {
 
             {/* Navigation buttons IDÉNTICOS al PQRS */}
             <motion.div
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.3 }}
+                transition={{ delay: 0.08, duration: 0.25, ease: EASE_OUT }}
                 className="flex justify-between"
             >
                 <motion.button
+                    type="button"
                     onClick={() => navigateStep(-1)}
                     disabled={currentStep === 0}
-                    className={`flex items-center space-x-2 px-6 py-3 rounded-lg font-medium transition-colors ${currentStep === 0
+                    className={`flex items-center space-x-2 px-6 py-3 rounded-lg font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C6441C]/40 ${currentStep === 0
                         ? 'bg-gray-100 text-gray-400 cursor-not-allowed'
                         : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
                         }`}
-                    whileHover={currentStep !== 0 ? { scale: 1.05 } : {}}
-                    whileTap={currentStep !== 0 ? { scale: 0.95 } : {}}
+                    whileTap={currentStep !== 0 ? { scale: 0.97 } : {}}
                 >
                     <ChevronLeft className="w-4 h-4" />
                     <span>Anterior</span>
                 </motion.button>
                 {currentStep === steps.length - 1 ? (
                     <motion.button
+                        type="button"
                         onClick={handleSubmit}
                         disabled={isSubmitting}
-                        className={`flex items-center space-x-2 px-6 py-3 rounded-lg font-medium transition-all ${isSubmitting
+                        className={`flex items-center space-x-2 px-6 py-3 rounded-lg font-medium transition-[box-shadow,opacity] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C6441C]/40 focus-visible:ring-offset-2 ${isSubmitting
                                 ? 'bg-gray-400 text-white cursor-not-allowed'
-                                : 'bg-gradient-to-r from-orange-500 to-red-700 text-white hover:shadow-lg'
+                                : 'bg-gradient-to-r from-[#C6441C] to-[#561A16] text-white hover:shadow-lg'
                             }`}
-                        whileHover={!isSubmitting ? { scale: 1.05, boxShadow: '0 10px 25px rgba(0,0,0,0.2)' } : {}}
-                        whileTap={!isSubmitting ? { scale: 0.95 } : {}}
+                        whileTap={!isSubmitting ? { scale: 0.97 } : {}}
                     >
                         {isSubmitting ? (
                             <>
@@ -948,14 +967,14 @@ const LineaEticaForm = () => {
                     </motion.button>
                 ) : (
                     <motion.button
+                        type="button"
                         onClick={() => navigateStep(1)}
                         disabled={!canProceed()}
-                        className={`flex items-center space-x-2 px-6 py-3 rounded-lg font-medium transition-all ${canProceed()
-                            ? 'bg-gradient-to-r from-orange-500 to-red-700 text-white hover:shadow-lg'
+                        className={`flex items-center space-x-2 px-6 py-3 rounded-lg font-medium transition-[box-shadow,opacity] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C6441C]/40 focus-visible:ring-offset-2 ${canProceed()
+                            ? 'bg-gradient-to-r from-[#C6441C] to-[#561A16] text-white hover:shadow-lg'
                             : 'bg-gray-100 text-gray-400 cursor-not-allowed'
                             }`}
-                        whileHover={canProceed() ? { scale: 1.05, boxShadow: '0 10px 25px rgba(0,0,0,0.2)' } : {}}
-                        whileTap={canProceed() ? { scale: 0.95 } : {}}
+                        whileTap={canProceed() ? { scale: 0.97 } : {}}
                     >
                         <span>Siguiente</span>
                         <ChevronRight className="w-4 h-4" />

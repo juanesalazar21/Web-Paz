@@ -29,6 +29,8 @@ interface FormData {
     responsable: string;
 }
 
+const EASE_OUT: [number, number, number, number] = [0.23, 1, 0.32, 1];
+
 const PQRSForm = () => {
     const [numberPQRS, setNumberPQRS] = useState(0);
     const [currentStep, setCurrentStep] = useState(0);
@@ -54,25 +56,26 @@ const PQRSForm = () => {
         visible: {
             opacity: 1,
             transition: {
-                duration: 0.5,
-                staggerChildren: 0.1
+                duration: 0.25,
+                ease: EASE_OUT,
+                staggerChildren: 0.04
             }
         }
     };
 
     const itemVariants: Variants = {
-        hidden: { opacity: 0, y: 20 },
+        hidden: { opacity: 0, y: 8 },
         visible: {
             opacity: 1,
             y: 0,
             transition: {
-                duration: 0.5,
-                ease: "easeOut" as const
+                duration: 0.25,
+                ease: EASE_OUT
             }
         }
     };
 
-    const slideVariants = {
+    const slideVariants: Variants = {
         enter: (direction: number) => ({
             x: direction > 0 ? 100 : -100,
             opacity: 0
@@ -81,15 +84,16 @@ const PQRSForm = () => {
             x: 0,
             opacity: 1,
             transition: {
-                duration: 0.4,
-                ease: "easeOut" as const
+                duration: 0.3,
+                ease: EASE_OUT
             }
         },
         exit: (direction: number) => ({
             x: direction > 0 ? -100 : 100,
             opacity: 0,
             transition: {
-                duration: 0.3
+                duration: 0.2,
+                ease: EASE_OUT
             }
         })
     };
@@ -237,13 +241,18 @@ const PQRSForm = () => {
                         className="space-y-6"
                     >
                         <motion.div variants={itemVariants} className="text-center mb-8">
-                            <h3 className="text-2xl md:text-3xl font-bold text-[#561A16] mb-3">
+                            <h3 id="pqrs-tipo-heading" className="text-2xl md:text-3xl font-bold text-[#561A16] mb-3">
                                 ¿Qué tipo de solicitud deseas realizar?
                             </h3>
                             <p className="text-gray-600">Selecciona la opción que mejor describa tu situación</p>
                         </motion.div>
 
-                        <motion.div variants={containerVariants} className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <motion.div
+                            variants={containerVariants}
+                            role="group"
+                            aria-labelledby="pqrs-tipo-heading"
+                            className="grid grid-cols-1 md:grid-cols-2 gap-4"
+                        >
                             {tiposPQRS.map((tipo, index) => {
                                 const IconComponent = tipo.icon;
                                 const isSelected = formData.tipo === tipo.id;
@@ -251,12 +260,13 @@ const PQRSForm = () => {
                                 return (
                                     <motion.button
                                         key={tipo.id}
-                                        variants={itemVariants}
-                                        initial={{ opacity: 0, y: 30 }}
+                                        type="button"
+                                        aria-pressed={isSelected}
+                                        initial={{ opacity: 0, y: 8 }}
                                         animate={{ opacity: 1, y: 0 }}
-                                        transition={{ delay: index * 0.1 }}
+                                        transition={{ delay: index * 0.04, duration: 0.25, ease: EASE_OUT }}
                                         onClick={() => handleInputChange('tipo', tipo.id)}
-                                        className={`relative p-4 md:p-6 rounded-xl border-2 transition-all duration-200 ${isSelected
+                                        className={`relative p-4 md:p-6 rounded-xl border-2 transition-[border-color,background-color,box-shadow] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C6441C]/40 ${isSelected
                                             ? 'shadow-lg border-opacity-100'
                                             : 'border-gray-200 border-opacity-50 bg-white hover:border-gray-300'
                                             }`}
@@ -264,8 +274,7 @@ const PQRSForm = () => {
                                             borderColor: isSelected ? tipo.color : '',
                                             backgroundColor: isSelected ? tipo.lightColor : 'white',
                                         }}
-                                        whileHover={{ scale: 1.02 }}
-                                        whileTap={{ scale: 0.98 }}
+                                        whileTap={{ scale: 0.97 }}
                                     >
                                         {isSelected && (
                                             <motion.div
@@ -278,13 +287,12 @@ const PQRSForm = () => {
                                         )}
 
                                         <div className="flex flex-col items-center text-center space-y-2 md:space-y-3">
-                                            <motion.div
-                                                whileHover={{ rotate: 5, scale: 1.1 }}
+                                            <div
                                                 className="p-2 md:p-3 rounded-xl"
                                                 style={{ backgroundColor: tipo.color }}
                                             >
                                                 <IconComponent className="w-5 h-5 md:w-6 md:h-6 text-white" />
-                                            </motion.div>
+                                            </div>
                                             <h4 className={`font-semibold text-sm md:text-base ${isSelected ? '' : 'text-gray-700'
                                                 }`} style={{ color: isSelected ? tipo.color : '' }}>
                                                 {tipo.nombre}
@@ -316,8 +324,8 @@ const PQRSForm = () => {
                                 transition={{ delay: 0.2 }}
                                 className="flex items-center justify-center mb-3"
                             >
-                                <div className="p-2 rounded-full bg-orange-100">
-                                    <User className="w-6 h-6 md:w-7 md:h-7 text-orange-600" />
+                                <div className="p-2 rounded-full bg-[#D4741C]/10">
+                                    <User className="w-6 h-6 md:w-7 md:h-7 text-[#C6441C]" />
                                 </div>
                             </motion.div>
                             <h3 className="text-2xl md:text-3xl font-bold text-[#561A16] mb-2">
@@ -366,51 +374,55 @@ const PQRSForm = () => {
                                     icon: MapPin,
                                     optional: true
                                 }
-                            ].map((fieldConfig, index) => (
+                            ].map((fieldConfig, index) => {
+                                const inputId = `pqrs-${fieldConfig.field}`;
+                                const errorId = `${inputId}-error`;
+                                const showError = fieldConfig.validation !== undefined && !!formData[fieldConfig.field as keyof FormData] && !fieldConfig.validation;
+                                return (
                                 <motion.div
                                     key={fieldConfig.field}
                                     variants={itemVariants}
-                                    transition={{ delay: index * 0.1 }}
+                                    transition={{ delay: index * 0.04, duration: 0.25, ease: EASE_OUT }}
                                     className={fieldConfig.field === 'nombre' || fieldConfig.field === 'direccion' ? '' : 'md:col-span-1'}
                                 >
-                                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                                    <label htmlFor={inputId} className="block text-sm font-medium text-gray-700 mb-2">
                                         {fieldConfig.label}
                                     </label>
                                     <div className="relative">
-                                        <fieldConfig.icon className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-400" />
-                                        <motion.input
+                                        <fieldConfig.icon aria-hidden="true" className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-400" />
+                                        <input
+                                            id={inputId}
+                                            name={fieldConfig.field}
                                             type={fieldConfig.field === 'email' ? 'email' : 'text'}
                                             value={formData[fieldConfig.field as keyof FormData]}
                                             onChange={(e) => handleInputChange(
                                                 fieldConfig.field,
                                                 fieldConfig.transform ? fieldConfig.transform(e.target.value) : e.target.value
                                             )}
-                                            className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:border-orange-500 focus:outline-none transition-colors"
-                                            style={{
-                                                borderColor: fieldConfig.validation !== undefined
-                                                    ? (fieldConfig.validation ? '#D4741C' : '#D1D5DB')
-                                                    : '#D1D5DB'
-                                            }}
+                                            aria-invalid={showError || undefined}
+                                            aria-describedby={showError ? errorId : undefined}
+                                            className={`w-full pl-10 pr-4 py-3 border rounded-lg focus:border-[#C6441C] focus:ring-2 focus:ring-[#C6441C]/30 focus:outline-none transition-[border-color,box-shadow] duration-150 ${fieldConfig.validation ? 'border-[#D4741C]' : 'border-gray-300'}`}
                                             placeholder={fieldConfig.field === 'telefono' ? '300 123 4567' :
                                                 fieldConfig.field === 'email' ? 'tu@email.com' :
                                                     fieldConfig.field === 'nombre' ? 'Tu nombre completo' :
                                                         fieldConfig.field === 'identificacion' ? 'CC 123456789 o NIT 900123456-7' : 'Dirección completa'}
                                             maxLength={fieldConfig.maxLength}
-                                            whileFocus={{ scale: 1.01 }}
                                         />
                                     </div>
-                                    {fieldConfig.validation !== undefined && formData[fieldConfig.field as keyof FormData] && !fieldConfig.validation
-                                        && (
+                                    {showError && (
                                             <motion.p
+                                                id={errorId}
                                                 initial={{ opacity: 0, height: 0 }}
                                                 animate={{ opacity: 1, height: 'auto' }}
+                                                transition={{ duration: 0.2, ease: EASE_OUT }}
                                                 className="text-red-500 text-xs mt-1"
                                             >
                                                 {fieldConfig.error}
                                             </motion.p>
                                         )}
                                 </motion.div>
-                            ))}
+                                );
+                            })}
                         </motion.div>
                     </motion.div>
                 );
@@ -432,8 +444,8 @@ const PQRSForm = () => {
                                     transition={{ delay: 0.2 }}
                                     className="flex items-center justify-center mb-3"
                                 >
-                                    <div className="p-2 rounded-full bg-orange-100">
-                                        <tipoInfo.icon className="w-6 h-6 md:w-7 md:h-7 text-orange-600" />
+                                    <div className="p-2 rounded-full bg-[#D4741C]/10">
+                                        <tipoInfo.icon className="w-6 h-6 md:w-7 md:h-7 text-[#C6441C]" />
                                     </div>
                                 </motion.div>
                             )}
@@ -444,36 +456,36 @@ const PQRSForm = () => {
                         </motion.div>
 
                         <motion.div variants={itemVariants} className="space-y-4">
-                            <label className="block text-sm font-medium text-gray-700">
+                            <label htmlFor="pqrs-descripcion" className="block text-sm font-medium text-gray-700">
                                 Descripción detallada *
                             </label>
-                            <motion.textarea
+                            <textarea
+                                id="pqrs-descripcion"
+                                name="descripcion"
                                 value={formData.descripcion}
                                 onChange={(e) => handleInputChange('descripcion', e.target.value)}
                                 rows={6}
-                                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:border-orange-500 focus:outline-none transition-colors resize-none"
-                                style={{
-                                    borderColor: descripcionLength >= 20 ? '#D4741C' :
-                                        descripcionLength >= 10 ? '#ED6C02' : '#D1D5DB'
-                                }}
+                                aria-describedby="pqrs-descripcion-count"
+                                className={`w-full px-4 py-3 border rounded-lg focus:border-[#C6441C] focus:ring-2 focus:ring-[#C6441C]/30 focus:outline-none transition-[border-color,box-shadow] duration-150 resize-none ${descripcionLength >= 20 ? 'border-[#D4741C]' :
+                                    descripcionLength >= 10 ? 'border-[#D4741C]/50' : 'border-gray-300'
+                                    }`}
                                 placeholder={`Describe tu ${tipoInfo?.nombre.toLowerCase()} con el mayor detalle posible...`}
-                                whileFocus={{ scale: 1.01 }}
                             />
                             <motion.div
+                                id="pqrs-descripcion-count"
                                 initial={{ opacity: 0 }}
                                 animate={{ opacity: 1 }}
-                                transition={{ delay: 0.3 }}
+                                transition={{ delay: 0.08, duration: 0.25, ease: EASE_OUT }}
                                 className="flex justify-between items-center text-sm"
                             >
                                 <span className="text-gray-500">Mínimo 20 caracteres</span>
-                                <motion.span
+                                <span
                                     className={`${descripcionLength >= 20 ? 'text-green-600' :
-                                        descripcionLength >= 10 ? 'text-orange-500' : 'text-red-500'
+                                        descripcionLength >= 10 ? 'text-[#D4741C]' : 'text-red-500'
                                         }`}
-                                    animate={{ scale: descripcionLength > 0 ? 1.1 : 1 }}
                                 >
                                     {descripcionLength} caracteres{descripcionLength >= 20 && ' ✓'}
-                                </motion.span>
+                                </span>
                             </motion.div>
                         </motion.div>
                     </motion.div>
@@ -506,7 +518,6 @@ const PQRSForm = () => {
                         <motion.div
                             variants={itemVariants}
                             className="bg-gray-50 rounded-lg p-4 md:p-6 space-y-4"
-                            whileHover={{ scale: 1.01 }}
                         >
                             <div className="flex items-center space-x-3">
                                 {tipoInfo && <tipoInfo.icon className="w-5 h-5 md:w-6 md:h-6" style={{ color: tipoInfo.color }} />}
@@ -568,25 +579,25 @@ const PQRSForm = () => {
                             <CheckCircle className="w-16 h-16 md:w-20 md:h-20 text-green-500" />
                         </motion.div>
                         <motion.h3
-                            initial={{ y: 30, opacity: 0 }}
+                            initial={{ y: 8, opacity: 0 }}
                             animate={{ y: 0, opacity: 1 }}
-                            transition={{ delay: 0.3 }}
+                            transition={{ delay: 0.12, duration: 0.25, ease: EASE_OUT }}
                             className="text-2xl md:text-3xl font-bold text-[#561A16] mb-3"
                         >
                             ¡PQRS Enviado Exitosamente!
                         </motion.h3>
                         <motion.p
-                            initial={{ y: 30, opacity: 0 }}
+                            initial={{ y: 8, opacity: 0 }}
                             animate={{ y: 0, opacity: 1 }}
-                            transition={{ delay: 0.4 }}
+                            transition={{ delay: 0.16, duration: 0.25, ease: EASE_OUT }}
                             className="text-gray-600 mb-6 max-w-md mx-auto"
                         >
                             Hemos recibido tu {tipoInfo?.nombre.toLowerCase()}. Te contactaremos pronto.
                         </motion.p>
                         <motion.div
-                            initial={{ y: 30, opacity: 0 }}
+                            initial={{ y: 8, opacity: 0 }}
                             animate={{ y: 0, opacity: 1 }}
-                            transition={{ delay: 0.5 }}
+                            transition={{ delay: 0.2, duration: 0.25, ease: EASE_OUT }}
                             className="bg-white rounded-lg p-4 md:p-6 shadow-lg max-w-sm mx-auto"
                         >
                             <h4 className="font-semibold text-gray-900 mb-3">Número de radicado</h4>
@@ -594,7 +605,7 @@ const PQRSForm = () => {
                                 initial={{ scale: 0 }}
                                 animate={{ scale: 1 }}
                                 transition={{ delay: 0.6, type: "spring" }}
-                                className="text-xl md:text-2xl font-mono font-bold py-2 px-4 rounded border-2 border-orange-500 text-[#561A16]"
+                                className="text-xl md:text-2xl font-mono font-bold py-2 px-4 rounded border-2 border-[#C6441C] text-[#561A16]"
                             >
                                 {numberPQRS?.toString().padStart(6, '0')}
                             </motion.div>
@@ -624,28 +635,26 @@ const PQRSForm = () => {
         <div className="max-w-4xl mx-auto p-4">
             {/* Progress bar con animación */}
             <motion.div
-                initial={{ opacity: 0, y: -20 }}
+                initial={{ opacity: 0, y: -8 }}
                 animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.25, ease: EASE_OUT }}
                 className="mb-6 md:mb-8"
             >
                 <div className="flex items-center justify-between mb-3">
                     {steps.map((step, index) => (
                         <React.Fragment key={index}>
-                            <motion.div
-                                whileHover={{ scale: 1.1 }}
+                            <div
                                 className="flex flex-col items-center text-center"
+                                aria-current={index === currentStep ? 'step' : undefined}
                             >
-                                <motion.div
-                                    className={`w-8 h-8 md:w-10 md:h-10 rounded-full flex items-center justify-center text-sm font-bold transition-all duration-300 ${index <= currentStep
-                                        ? 'bg-orange-600 text-white shadow-lg'
+                                <div
+                                    className={`w-8 h-8 md:w-10 md:h-10 rounded-full flex items-center justify-center text-sm font-bold transition-[background-color,color,box-shadow] duration-200 ${index <= currentStep
+                                        ? 'bg-[#C6441C] text-white shadow-lg'
                                         : 'bg-gray-200 text-gray-500'
-                                        }`}
-                                    animate={{
-                                        scale: index === currentStep ? 1.2 : 1
-                                    }}
+                                        } ${index === currentStep ? 'ring-4 ring-[#C6441C]/20' : ''}`}
                                 >
                                     {index + 1}
-                                </motion.div>
+                                </div>
                                 <div className="mt-1 hidden sm:block">
                                     <p className={`font-medium text-xs md:text-sm transition-colors ${index <= currentStep ? 'text-gray-900' : 'text-gray-500'
                                         }`}>
@@ -653,16 +662,13 @@ const PQRSForm = () => {
                                     </p>
                                     <p className="text-xs text-gray-500">{step.subtitle}</p>
                                 </div>
-                            </motion.div>
+                            </div>
                             {index < steps.length - 1 && (
                                 <motion.div
-                                    className="flex-1 h-1 mx-2 rounded-full transition-all duration-500"
-                                    style={{
-                                        backgroundColor: index < currentStep ? '#D4741C' : '#E5E7EB'
-                                    }}
+                                    className={`flex-1 h-1 mx-2 rounded-full transition-colors duration-200 ${index < currentStep ? 'bg-[#D4741C]' : 'bg-gray-200'}`}
                                     initial={{ scaleX: 0 }}
                                     animate={{ scaleX: 1 }}
-                                    transition={{ delay: index * 0.1 }}
+                                    transition={{ delay: index * 0.04, duration: 0.25, ease: EASE_OUT }}
                                 ></motion.div>
                             )}
                         </React.Fragment>
@@ -689,20 +695,20 @@ const PQRSForm = () => {
 
             {/* Navigation buttons con animación */}
             <motion.div
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.3 }}
+                transition={{ delay: 0.08, duration: 0.25, ease: EASE_OUT }}
                 className="flex justify-between"
             >
                 <motion.button
+                    type="button"
                     onClick={() => navigateStep(-1)}
                     disabled={currentStep === 0}
-                    className={`flex items-center space-x-2 px-4 md:px-6 py-2 md:py-3 rounded-lg font-medium transition-colors ${currentStep === 0
+                    className={`flex items-center space-x-2 px-4 md:px-6 py-2 md:py-3 rounded-lg font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C6441C]/40 ${currentStep === 0
                         ? 'bg-gray-100 text-gray-400 cursor-not-allowed'
                         : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
                         }`}
-                    whileHover={currentStep !== 0 ? { scale: 1.05 } : {}}
-                    whileTap={currentStep !== 0 ? { scale: 0.95 } : {}}
+                    whileTap={currentStep !== 0 ? { scale: 0.97 } : {}}
                 >
                     <ChevronLeft className="w-4 h-4" />
                     <span className="hidden sm:inline">Anterior</span>
@@ -710,14 +716,14 @@ const PQRSForm = () => {
 
                 {currentStep === steps.length - 1 ? (
                     <motion.button
+                        type="button"
                         onClick={handleSubmit}
                         disabled={isSubmitting}
-                        className={`flex items-center space-x-2 px-4 md:px-6 py-2 md:py-3 rounded-lg font-medium transition-all ${isSubmitting
+                        className={`flex items-center space-x-2 px-4 md:px-6 py-2 md:py-3 rounded-lg font-medium transition-[box-shadow,opacity] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C6441C]/40 focus-visible:ring-offset-2 ${isSubmitting
                                 ? 'bg-gray-400 text-white cursor-not-allowed'
-                                : 'bg-gradient-to-r from-orange-500 to-red-700 text-white hover:shadow-lg'
+                                : 'bg-gradient-to-r from-[#C6441C] to-[#561A16] text-white hover:shadow-lg'
                             }`}
-                        whileHover={!isSubmitting ? { scale: 1.05, boxShadow: '0 10px 25px rgba(0,0,0,0.2)' } : {}}
-                        whileTap={!isSubmitting ? { scale: 0.95 } : {}}
+                        whileTap={!isSubmitting ? { scale: 0.97 } : {}}
                     >
                         {isSubmitting ? (
                             <>
@@ -737,14 +743,14 @@ const PQRSForm = () => {
                     </motion.button>
                 ) : (
                     <motion.button
+                        type="button"
                         onClick={() => navigateStep(1)}
                         disabled={!canProceed()}
-                        className={`flex items-center space-x-2 px-4 md:px-6 py-2 md:py-3 rounded-lg font-medium transition-all ${canProceed()
-                            ? 'bg-gradient-to-r from-orange-500 to-red-700 text-white hover:shadow-lg'
+                        className={`flex items-center space-x-2 px-4 md:px-6 py-2 md:py-3 rounded-lg font-medium transition-[box-shadow,opacity] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C6441C]/40 focus-visible:ring-offset-2 ${canProceed()
+                            ? 'bg-gradient-to-r from-[#C6441C] to-[#561A16] text-white hover:shadow-lg'
                             : 'bg-gray-100 text-gray-400 cursor-not-allowed'
                             }`}
-                        whileHover={canProceed() ? { scale: 1.05, boxShadow: '0 10px 25px rgba(0,0,0,0.2)' } : {}}
-                        whileTap={canProceed() ? { scale: 0.95 } : {}}
+                        whileTap={canProceed() ? { scale: 0.97 } : {}}
                     >
                         <span>Siguiente</span>
                         <ChevronRight className="w-4 h-4" />
