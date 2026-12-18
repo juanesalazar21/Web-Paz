@@ -5,11 +5,9 @@ import { WobbleCard } from "../ui/wobble-card";
 import { FileCheck, Building2, Users, Shield } from "lucide-react";
 import Link from "next/link";
 import { motion, Variants } from 'framer-motion';
-import TypingText from '../CustomText';
 import { Pagination } from "../shared/Pagination";
 
 export function WobbleCardDemo() {
-    const [isVisible, setIsVisible] = useState(false);
     const [currentPage, setCurrentPage] = useState(0);
     const [isMobile, setIsMobile] = useState(false);
 
@@ -23,42 +21,24 @@ export function WobbleCardDemo() {
         return () => window.removeEventListener('resize', checkMobile);
     }, []);
 
-    useEffect(() => {
-        const observer = new IntersectionObserver(
-            (entries) => {
-                const entry = entries[0];
-                if (entry.isIntersecting) {
-                    setIsVisible(true);
-                }
-            },
-            { threshold: 0.2 }
-        );
-        const element = document.getElementById("wobble-section");
-        if (element) observer.observe(element);
-        return () => {
-            if (element) observer.unobserve(element);
-        };
-    }, []);
-
     const containerVariants: Variants = {
         hidden: { opacity: 0 },
         show: {
             opacity: 1,
             transition: {
-                staggerChildren: 0.1,
-                delayChildren: 0.2
+                staggerChildren: 0.06
             }
         }
     };
 
     const itemVariants: Variants = {
-        hidden: { opacity: 0, y: 20 },
+        hidden: { opacity: 0, y: 12 },
         show: {
             opacity: 1,
             y: 0,
             transition: {
-                type: "tween" as const,
-                duration: 0.8
+                duration: 0.4,
+                ease: [0.23, 1, 0.32, 1]
             }
         }
     };
@@ -74,7 +54,7 @@ export function WobbleCardDemo() {
                     <div className="space-y-6">
                         <div className="inline-flex items-center gap-2 px-4 py-2 bg-white/20 backdrop-blur-sm rounded-full border border-white/30">
                             <Building2 className="w-5 h-5 text-white" />
-                            <span className="text-white font-semibold text-sm">Quiénes Somos</span>
+                            <span className="text-white font-semibold text-sm">Nuestra empresa</span>
                         </div>
 
                         <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white leading-tight font-poppins">
@@ -108,9 +88,9 @@ export function WobbleCardDemo() {
         </WobbleCard>,
 
         // Card 2: PQRS
-        <Link key="pqrs" href="/PQRS" className="block h-full">
+        <Link key="pqrs" href="/PQRS" className="group block h-full">
             <WobbleCard
-                containerClassName="col-span-1 bg-gradient-to-br from-[#D4741C] via-[#c96a1a] to-[#561A16] min-h-[400px] lg:min-h-[350px] h-full cursor-pointer hover:scale-[1.02] transition-transform duration-300"
+                containerClassName="col-span-1 bg-gradient-to-br from-[#D4741C] via-[#c96a1a] to-[#561A16] min-h-[400px] lg:min-h-[350px] h-full cursor-pointer"
             >
                 <div className="relative z-10 h-full flex flex-col justify-between p-8">
                     <div className="space-y-6">
@@ -144,7 +124,7 @@ export function WobbleCardDemo() {
                         </div>
                     </div>
 
-                    <div className="inline-flex items-center gap-2 px-6 py-3 bg-[#561A16] text-white rounded-xl font-semibold transition-all hover:scale-105 w-fit shadow-lg mt-6">
+                    <div className="inline-flex items-center gap-2 px-6 py-3 bg-[#561A16] text-white rounded-xl font-semibold transition-colors duration-150 group-hover:bg-[#3f120f] w-fit shadow-lg mt-6">
                         Crear una ahora
                         <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
@@ -157,9 +137,9 @@ export function WobbleCardDemo() {
         </Link>,
 
         // Card 3: Línea Ética
-        <Link key="ethics" href="/etic" className="block h-full">
+        <Link key="ethics" href="/etic" className="group block h-full">
             <WobbleCard
-                containerClassName="col-span-1 bg-gradient-to-br from-[#D4741C] via-[#c96a1a] to-[#561A16] min-h-[400px] lg:min-h-[350px] h-full cursor-pointer hover:scale-[1.02] transition-transform duration-300"
+                containerClassName="col-span-1 bg-gradient-to-br from-[#D4741C] via-[#c96a1a] to-[#561A16] min-h-[400px] lg:min-h-[350px] h-full cursor-pointer"
             >
                 <div className="relative z-10 h-full flex flex-col justify-between p-8">
                     <div className="space-y-6">
@@ -193,7 +173,7 @@ export function WobbleCardDemo() {
                         </div>
                     </div>
 
-                    <div className="inline-flex items-center gap-2 px-6 py-3 bg-[#561A16] text-white rounded-xl font-semibold transition-all hover:scale-105 w-fit shadow-lg mt-6">
+                    <div className="inline-flex items-center gap-2 px-6 py-3 bg-[#561A16] text-white rounded-xl font-semibold transition-colors duration-150 group-hover:bg-[#3f120f] w-fit shadow-lg mt-6">
                         Reportar ahora
                         <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
@@ -223,9 +203,8 @@ export function WobbleCardDemo() {
                         </h2>
 
                         <p className="text-white/90 text-lg leading-relaxed max-w-xl font-open">
-                            Somos una empresa vallecaucana dedicada al comercio al por mayor de productos farmacéuticos,
-                            medicinales y hospitalarios. Con más de una década de experiencia, destacamos por ofrecer
-                            servicios de alta calidad y cumplir oportunamente las necesidades del mercado.
+                            Comercialización, distribución y dispensación de productos farmacéuticos, médicos y
+                            hospitalarios, con logística propia y acompañamiento comercial para instituciones y droguerías.
                         </p>
                     </div>
 
@@ -323,7 +302,8 @@ export function WobbleCardDemo() {
             id="wobble-section"
             variants={containerVariants}
             initial="hidden"
-            animate={isVisible ? "show" : "hidden"}
+            whileInView="show"
+            viewport={{ once: true, margin: "-80px" }}
             className="relative py-16 px-4 bg-transparent"
         >
             <div className="max-w-7xl mx-auto space-y-12">
@@ -331,16 +311,12 @@ export function WobbleCardDemo() {
                     variants={itemVariants}
                     className="text-center space-y-4 mb-12"
                 >
-                    <div className="flex justify-center">
-                        <TypingText
-                            title="| Conoce Nuestra Empresa"
-                            textStyles="text-center text-white"
-                        />
-                    </div>
-                    <p className="text-white text-lg max-w-2xl mx-auto font-open">
-                        Más de 20 años brindando soluciones farmacéuticas de calidad
+                    <h2 className="font-poppins text-3xl md:text-5xl font-semibold tracking-tight text-white">
+                        Conoce nuestra empresa
+                    </h2>
+                    <p className="text-white/85 text-lg max-w-2xl mx-auto font-open">
+                        Más de una década brindando soluciones farmacéuticas de calidad
                     </p>
-                    <div className="w-20 h-1 bg-[#D4741C] mx-auto"></div>
                 </motion.div>
 
                 <motion.div
@@ -356,7 +332,7 @@ export function WobbleCardDemo() {
                         totalPages={totalPages}
                         onPageChange={setCurrentPage}
                         accentColor="#D4741C"
-                        autoplay={true}
+                        autoplay={false}
                         autoplayInterval={5000}
                     />
                 )}

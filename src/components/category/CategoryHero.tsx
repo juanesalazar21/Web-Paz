@@ -1,27 +1,19 @@
 // components/category/CategoryHero.tsx
 'use client';
-import { useRouter } from 'next/navigation';
 import { Breadcrumb } from '../ui/BreadCrumb';
 
 interface CategoryHeroProps {
     categoriaId: string;
     categoriaNombre: string;
     totalProductos: number;
-    scrollY: number;
 }
 
 export function CategoryHero({
     categoriaId,
     categoriaNombre,
-    totalProductos,
-    scrollY
+    totalProductos
 }: CategoryHeroProps) {
-    const router = useRouter();
 
-    const mobileParallaxStyle = {
-        transform: `translateY(${scrollY * 0.3}px)`,
-        transition: 'transform 0.5s ease-out',
-    };
 
     const breadcrumbItems = [
         { label: 'Inicio', href: '/' },
@@ -37,7 +29,7 @@ export function CategoryHero({
                     src="/assets/trama1.png"
                     alt="Background pattern"
                     className="w-full h-full object-cover"
-                    style={{ ...mobileParallaxStyle, opacity: 0.6 }}
+                    style={{ opacity: 0.6 }}
                 />
             </div>
 

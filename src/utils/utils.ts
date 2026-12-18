@@ -91,7 +91,7 @@ export const navVariants = {
       y: 0,
       transition: {
         type: 'tween' as const,
-        ease: 'easeIn' as const,
+        ease: 'easeOut' as const,
       },
     },
   };
@@ -103,8 +103,8 @@ export const navVariants = {
     duration: number
   ) => ({
     hidden: {
-      x: direction === 'left' ? 100 : direction === 'right' ? -100 : 0,
-      y: direction === 'up' ? 100 : direction === 'down' ? -100 : 0,
+      x: direction === 'left' ? 24 : direction === 'right' ? -24 : 0,
+      y: direction === 'up' ? 24 : direction === 'down' ? -24 : 0,
       opacity: 0,
     },
     show: {

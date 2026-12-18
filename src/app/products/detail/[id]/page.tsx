@@ -45,7 +45,7 @@ export async function generateMetadata({ params }: PageProps) {
     }
 
     return {
-        title: `${product.nombre} | Tu Tienda`,
+        title: `${product.nombre} | Colombo Farmacéutica SAS`,
         description: product.descripcion || `Compra ${product.nombre} en nuestra tienda`,
     };
 }

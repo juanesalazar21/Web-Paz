@@ -1,48 +1,33 @@
 // components/category/ProductCard.tsx
 'use client';
 import { useState } from 'react';
-import { useRouter } from 'next/navigation';
+import Link from 'next/link';
 import { Producto } from '@/constants/producto';
-import { Eye } from 'lucide-react';
 
 interface ProductCardProps {
     producto: Producto;
 }
 
 export function ProductCard({ producto }: ProductCardProps) {
-    const router = useRouter();
     const [imageError, setImageError] = useState(false);
 
     const handleImageError = () => {
         setImageError(true);
     };
 
-    const handleVerMas = () => {
-        // Aquí puedes agregar la lógica para ver detalles del producto
-        router.push(`/products/detail/${producto.id}`);
-    };
-
-
     return (
-        <div
-            className="group bg-white rounded-xl shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden cursor-pointer transform hover:-translate-y-1"
-            onClick={handleVerMas}
+        <Link
+            href={`/products/detail/${producto.id}`}
+            className="group block bg-white rounded-xl shadow-md overflow-hidden transition-shadow duration-200 hover:shadow-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C6441C]"
         >
             {/* Imagen del producto */}
             <div className="relative h-48 overflow-hidden bg-gray-100">
                 <img
                     src={imageError ? '/assets/placeholder-product.png' : producto.imagen}
                     alt={producto.nombre}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                    className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-200 ease-out"
                     onError={handleImageError}
                 />
-
-                {/* Overlay en hover */}
-                <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                    <button className="bg-white text-[#561A16] px-4 py-2 rounded-lg font-medium hover:bg-[#D4741C] hover:text-white transition-colors">
-                        <Eye size={25} />
-                    </button>
-                </div>
             </div>
 
             {/* Información del producto */}
@@ -57,17 +42,15 @@ export function ProductCard({ producto }: ProductCardProps) {
                     </p>
                 )}
 
-                {/* Botones de acción */}
+                {/* Acción */}
                 <div className="flex gap-2">
-                    <button
-                        onClick={handleVerMas}
-                        className="flex-1 bg-[#561A16] text-white py-2 px-3 rounded-lg text-sm hover:bg-[#D4741C] transition-colors"
+                    <span
+                        className="flex-1 text-center bg-[#561A16] text-white py-2 px-3 rounded-lg text-sm group-hover:bg-[#D4741C] transition-colors"
                     >
                         Ver más
-                    </button>
-
+                    </span>
                 </div>
             </div>
-        </div>
+        </Link>
     );
 }

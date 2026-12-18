@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import styles from "./SliderProd.module.css";
 import TypingText from "../CustomText";
-import { ChevronRight, Star } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 
 interface Producto {
   id: number;
@@ -93,7 +93,7 @@ export default function SliderProd({
   }, [activeIndex, baseProductos.length]);
 
   return (
-    <div className="relative py-20 bg-gradient-to-br from-[#C6441C] via-[#D84A1E] to-[#A33516] overflow-hidden">
+    <div className={`${styles["slider-root"]} relative py-20 bg-gradient-to-br from-[#C6441C] via-[#D84A1E] to-[#A33516] overflow-hidden`}>
       {/* Animated mesh gradient background */}
       <div className="absolute inset-0 opacity-20">
         <div className={styles["mesh-gradient"]}></div>
@@ -118,9 +118,9 @@ export default function SliderProd({
           <div>
             <div className="flex items-center gap-4 mb-3">
               <div className="w-1.5 h-8 bg-white rounded-full shadow-lg"></div>
-              <h3 className="text-white text-3xl md:text-4xl font-bold font-poppins tracking-tight">
+              <h2 className="text-white text-3xl md:text-4xl font-bold font-poppins tracking-tight">
                 <TypingText title={titulo} />
-              </h3>
+              </h2>
             </div>
             <div className="flex items-center gap-2 ml-6">
               <div className="h-px w-16 bg-white/40"></div>
@@ -146,7 +146,10 @@ export default function SliderProd({
                     });
                   }
                 }}
-                className={`transition-all duration-300 rounded-full ${displayedIndex === idx
+                type="button"
+                aria-label={`Ir al producto ${idx + 1}`}
+                aria-current={displayedIndex === idx ? 'true' : undefined}
+                className={`transition-[width,background-color] duration-200 rounded-full ${displayedIndex === idx
                   ? 'w-8 h-2 bg-white'
                   : 'w-2 h-2 bg-white/40 hover:bg-white/60'
                   }`}
@@ -169,6 +172,10 @@ export default function SliderProd({
         onMouseLeave={() => setIsPaused(false)}
         onTouchStart={() => setIsPaused(true)}
         onTouchEnd={() => setIsPaused(false)}
+        onFocus={() => setIsPaused(true)}
+        onBlur={(e) => {
+          if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setIsPaused(false);
+        }}
       >
         {productosRepetidos.map((producto, index) => (
           <div
@@ -179,12 +186,6 @@ export default function SliderProd({
               <div className={styles["glass-card"]}>
                 {/* Glow effect on hover */}
                 <div className={styles["card-glow"]}></div>
-
-                {/* Badge with animation */}
-                <div className={styles["premium-badge"]}>
-                  <Star size={15} />
-                  <span>Disponible</span>
-                </div>
 
                 {/* Image container with 3D effect */}
                 <div className={styles["image-3d-container"]}>
@@ -245,7 +246,10 @@ export default function SliderProd({
                 });
               }
             }}
-            className={`transition-all duration-300 rounded-full ${displayedIndex === idx
+            type="button"
+            aria-label={`Ir al producto ${idx + 1}`}
+            aria-current={displayedIndex === idx ? 'true' : undefined}
+            className={`transition-[width,background-color] duration-200 rounded-full ${displayedIndex === idx
               ? 'w-8 h-2 bg-white'
               : 'w-2 h-2 bg-white/40'
               }`}

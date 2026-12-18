@@ -1,89 +1,40 @@
-'use client';
-import { motion } from 'framer-motion';
-import TypingText from '../CustomText'; // Asegúrate de tener este componente si lo vas a usar
-import { fadeIn, staggerContainer } from '../../utils/utils';
-import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { Search } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
+import Reveal from '../ui/Reveal';
 
 const About = () => {
-  const [isVisible, setIsVisible] = useState(false);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const entry = entries[0];
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-        }
-      },
-      { threshold: 0.3 } // Activar cuando al menos el 30% del componente esté visible
-    );
-    const element = document.getElementById("about-section");
-    if (element) observer.observe(element);
-    return () => {
-      if (element) observer.unobserve(element);
-    };
-  }, []);
-
   return (
-    <motion.section
-      id="about-section"
-      variants={staggerContainer(0.1, 0.2)}
-      initial="hidden"
-      animate={isVisible ? "show" : "hidden"}
-      className="relative min-h-[80vh] py-24 bg-transparent text-white"
-    >
-      <Link href="/about" className="cursor-pointer">
-
-        {/* Fondo con gradiente de izquierda a derecha */}
-        <motion.div
-          variants={fadeIn("up", "tween", 0.2, 1)}
-          className="text-center px-4"
-        >
-          <div className="flex justify-center mt-8">
-            <TypingText
-              title="| ¿Quiénes somos?"
-              textStyles="text-center " // Aumenté el tamaño del texto
-            />
-          </div>
-          <p className="text-xl sm:text-2xl mt-4 max-w-4xl mx-auto font-open">
-            {`Somos una empresa familiar
-vallecaucana con más de diez
-años de experiencia en el
-sector salud. Dedicada al
-comercio al por mayor de
-productos farmacéuticos,
-medicinales, quirúrgicos,
-ortopédicos, hospitalarios,
-odontológicos, veterinarios,
-cosméticos y de aseo.
-Destacada por ofrecer
-servicios de alta calidad y
-cumplir oportunamente las
-necesidades del mercado.
-Actualmente con dos líneas de
-distribución: Entidades
-prestadoras de salud y
-Droguerías o farmacias a nivel
-del Valle del Cauca, Antioquia,
-Quindío, Caldas, y Risaralda.
-`}
+    <section id="about-section" className="relative w-full py-24 md:py-32 text-white">
+      <div className="mx-auto grid max-w-6xl gap-10 px-6 md:grid-cols-[1fr_1.4fr] md:gap-20 md:px-8">
+        <Reveal>
+          <p className="mb-4 text-sm font-semibold uppercase tracking-[0.18em] text-white/70">
+            ¿Quiénes somos?
           </p>
-        </motion.div>
+          <h2 className="font-poppins text-3xl font-semibold leading-tight tracking-tight md:text-5xl">
+            Una empresa familiar vallecaucana al servicio de la salud
+          </h2>
+        </Reveal>
 
-        {/* Flecha hacia abajo */}
-        <div className="flex justify-center mt-12">
-          <motion.div
-            variants={fadeIn("up", "tween", 0.3, 1)}
-            className="text-center"
+        <Reveal delay={0.08} className="space-y-6 text-lg leading-relaxed text-white/85 md:text-xl">
+          <p>
+            Con más de diez años en el sector salud, nos dedicamos al comercio al por mayor de
+            productos farmacéuticos, medicinales, quirúrgicos, ortopédicos, hospitalarios,
+            odontológicos, veterinarios, cosméticos y de aseo.
+          </p>
+          <p>
+            Atendemos dos líneas de distribución —entidades prestadoras de salud y droguerías—
+            en el Valle del Cauca, Antioquia, Quindío, Caldas y Risaralda.
+          </p>
+          <Link
+            href="/about"
+            className="group inline-flex items-center gap-2 pt-2 text-base font-semibold text-white underline-offset-4 hover:underline"
           >
-            <Search className="w-10 h-10 text-white hover:scale-110 " />
-          </motion.div>
-        </div>
-      </Link >
-    </motion.section>
-
+            Conoce nuestra historia
+            <ArrowRight className="h-4 w-4 transition-transform duration-200 ease-out group-hover:translate-x-0.5" />
+          </Link>
+        </Reveal>
+      </div>
+    </section>
   );
 };
 

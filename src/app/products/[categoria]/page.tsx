@@ -48,7 +48,7 @@ export async function generateMetadata({ params }: PageProps) {
   }
 
   return {
-    title: `${categoryData.nombre} | Tu Tienda`,
+    title: `${categoryData.nombre} | Colombo Farmacéutica SAS`,
     description: `Explora nuestra colección de ${categoryData.nombre.toLowerCase()}. ${categoryData.productos.length} productos disponibles.`,
   };
 }

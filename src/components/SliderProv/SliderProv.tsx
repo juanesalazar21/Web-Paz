@@ -16,7 +16,7 @@ export default function SliderProv() {
 
             {/* Título de la sección */}
             <div className="container mx-auto pt-4 pb-6">
-                <h3 className="text-white text-xl font-medium text-center font-poppins">Laboratorios</h3>
+                <h2 className="text-white text-xl font-medium text-center font-poppins">Laboratorios</h2>
             </div>
 
             {/* Marquee effect */}

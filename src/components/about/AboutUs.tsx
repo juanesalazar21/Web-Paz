@@ -1,6 +1,5 @@
 import React from 'react';
 import Image from 'next/image';
-import { ThumbsUp } from 'lucide-react';
 import { AuroraBackground } from '../ui/aurora-background';
 import CorporateValuesBento from './CorporateValuesBento';
 
@@ -63,7 +62,7 @@ export default function AboutUs() {
     ];
 
     return (
-        <section className="relative w-full bg-zinc-50 dark:bg-zinc-900">
+        <section className="relative w-full bg-zinc-50">
             {/* Hero Section with Aurora */}
             <AuroraBackground
                 className="bg-gradient-to-br from-[#561A16] via-[#C6441C] to-[#D4741C] min-h-screen pt-8 md:pt-16 lg:pt-5"
@@ -73,18 +72,21 @@ export default function AboutUs() {
                     <div className="grid lg:grid-cols-2 gap-8 sm:gap-10 lg:gap-12 items-center">
                         {/* Text Content */}
                         <div className="space-y-4 sm:space-y-6 md:space-y-8 order-2 lg:order-1">
-                            <div className="inline-flex items-center gap-2 px-3 py-1.5 sm:px-4 sm:py-2 rounded-full bg-white/10 border border-white/20 backdrop-blur-sm">
-                                <span className="text-xs sm:text-sm font-medium text-white">
+                            <div>
+                                <p className="text-sm font-semibold uppercase tracking-[0.18em] text-white/70">
                                     Desde 2015
-                                </span>
+                                </p>
+                                <h2 className="mt-3 font-poppins text-3xl md:text-5xl font-semibold tracking-tight text-white">
+                                    Nuestra historia
+                                </h2>
                             </div>
 
                             <div className="space-y-3 sm:space-y-4 md:space-y-6">
-                                <p className="text-sm sm:text-base md:text-lg lg:text-xl text-white/90 leading-relaxed text-left">
+                                <p className="text-base md:text-lg text-white/90 leading-relaxed text-left">
                                     Con más de una década de trayectoria en el sector salud, somos una empresa familiar vallecaucana que ha construido su legado sobre los cimientos de la confianza, la calidad y el compromiso con el bienestar de nuestra comunidad. Nuestra historia comenzó en el corazón del Valle del Cauca, donde sembramos las semillas de un proyecto que hoy se ha consolidado como un referente en la distribución de insumos para el cuidado de la vida.
                                 </p>
 
-                                <p className="text-xs sm:text-sm md:text-base lg:text-lg text-white/80 leading-relaxed">
+                                <p className="text-base md:text-lg text-white/80 leading-relaxed">
                                     Destacada por ofrecer servicios de alta calidad y cumplir oportunamente las necesidades del mercado.
                                 </p>
                             </div>
@@ -112,18 +114,6 @@ export default function AboutUs() {
                                 </div>
                             </div>
 
-                            {/* Floating badge - better positioned for mobile */}
-                            <div className="absolute -bottom-3 sm:-bottom-4 lg:-bottom-6 left-1/2 -translate-x-1/2 px-3 py-1.5 sm:px-4 sm:py-2 lg:px-6 lg:py-3 rounded-full bg-white shadow-xl border border-white/20 backdrop-blur-md z-10">
-                                <div className="flex items-center gap-2 sm:gap-3">
-                                    <div className="w-7 h-7 sm:w-8 sm:h-8 lg:w-10 lg:h-10 rounded-full bg-gradient-to-br from-[#C6441C] to-[#D4741C] border-2 border-white flex items-center justify-center flex-shrink-0">
-                                        <ThumbsUp className="w-3.5 h-3.5 sm:w-4 sm:h-4 lg:w-5 lg:h-5 text-white" />
-                                    </div>
-                                    <div className="leading-tight">
-                                        <p className="text-[9px] sm:text-[10px] lg:text-xs font-semibold text-gray-900 whitespace-nowrap">100% Satisfacción</p>
-                                        <p className="text-[7px] sm:text-[8px] lg:text-[10px] text-gray-600 whitespace-nowrap">Clientes confiables</p>
-                                    </div>
-                                </div>
-                            </div>
                         </div>
                     </div>
                 </div>
