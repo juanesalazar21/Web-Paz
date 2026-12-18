@@ -4,6 +4,7 @@ import "./globals.css";
 import Navbar from "@/components/Navbar";
 import FloatingButtons from "@/components/landing/FloatingButton";
 import Footer from "@/components/Footer";
+import SgsFloatingSeal from "@/components/certificacion/SgsFloatingSeal";
 
 const poppins = Poppins({
   weight: ['100', '200', '300', '400', '500', '600', '700', '800', '900'],
@@ -38,6 +39,7 @@ export default function RootLayout({
       >
         <Navbar />
         {children}
+        <SgsFloatingSeal />
         <FloatingButtons />
         <Footer />
       </body>

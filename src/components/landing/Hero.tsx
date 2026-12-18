@@ -54,7 +54,7 @@ export default function Hero() {
           </div>
 
           {/* Sello SGS en blanco (una sola tinta, fondo transparente) sobre la foto */}
-          <div className="mt-8 flex items-center gap-4 md:mt-10">
+          <div data-sgs-avoid className="mt-8 flex items-center gap-4 md:mt-10">
             <SgsSeal width={80} variant="white" className="shrink-0" />
             <p className="max-w-[13rem] text-xs leading-snug text-white/80 md:text-sm">
               <span className="block font-semibold text-white">Sistema de Gestión de Calidad</span>
